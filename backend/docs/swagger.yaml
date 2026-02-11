@@ -1,0 +1,1533 @@
+basePath: /api
+definitions:
+  handlers.BoolResponse:
+    properties:
+      code:
+        type: integer
+      data:
+        type: boolean
+      message:
+        type: string
+    type: object
+  handlers.IDRequest:
+    properties:
+      id:
+        type: integer
+    type: object
+  handlers.IntResponse:
+    properties:
+      code:
+        type: integer
+      data:
+        type: integer
+      message:
+        type: string
+    type: object
+  handlers.LoginUserVOResponse:
+    properties:
+      code:
+        type: integer
+      data:
+        $ref: '#/definitions/handlers.loginUserVO'
+      message:
+        type: string
+    type: object
+  handlers.PostIDRequest:
+    properties:
+      postId:
+        type: integer
+    type: object
+  handlers.PostVOListPageResponse:
+    properties:
+      code:
+        type: integer
+      data:
+        $ref: '#/definitions/utils.PageResult-handlers_postVO'
+      message:
+        type: string
+    type: object
+  handlers.PostVOResponse:
+    properties:
+      code:
+        type: integer
+      data:
+        $ref: '#/definitions/handlers.postVO'
+      message:
+        type: string
+    type: object
+  handlers.QuestionListPageResponse:
+    properties:
+      code:
+        type: integer
+      data:
+        $ref: '#/definitions/utils.PageResult-models_Question'
+      message:
+        type: string
+    type: object
+  handlers.QuestionModelResponse:
+    properties:
+      code:
+        type: integer
+      data:
+        $ref: '#/definitions/models.Question'
+      message:
+        type: string
+    type: object
+  handlers.QuestionSubmitVOListPageResponse:
+    properties:
+      code:
+        type: integer
+      data:
+        $ref: '#/definitions/utils.PageResult-handlers_questionSubmitVO'
+      message:
+        type: string
+    type: object
+  handlers.QuestionVOListPageResponse:
+    properties:
+      code:
+        type: integer
+      data:
+        $ref: '#/definitions/utils.PageResult-handlers_questionVO'
+      message:
+        type: string
+    type: object
+  handlers.QuestionVOResponse:
+    properties:
+      code:
+        type: integer
+      data:
+        $ref: '#/definitions/handlers.questionVO'
+      message:
+        type: string
+    type: object
+  handlers.StringResponse:
+    properties:
+      code:
+        type: integer
+      data:
+        type: string
+      message:
+        type: string
+    type: object
+  handlers.UserIDAndPageRequest:
+    properties:
+      current:
+        type: integer
+      pageSize:
+        type: integer
+      userId:
+        type: integer
+    type: object
+  handlers.UserIDResponse:
+    properties:
+      code:
+        type: integer
+      data:
+        type: integer
+      message:
+        type: string
+    type: object
+  handlers.UserListPageResponse:
+    properties:
+      code:
+        type: integer
+      data:
+        $ref: '#/definitions/utils.PageResult-models_User'
+      message:
+        type: string
+    type: object
+  handlers.UserModelResponse:
+    properties:
+      code:
+        type: integer
+      data:
+        $ref: '#/definitions/models.User'
+      message:
+        type: string
+    type: object
+  handlers.UserVOListPageResponse:
+    properties:
+      code:
+        type: integer
+      data:
+        $ref: '#/definitions/utils.PageResult-handlers_userVO'
+      message:
+        type: string
+    type: object
+  handlers.UserVOResponse:
+    properties:
+      code:
+        type: integer
+      data:
+        $ref: '#/definitions/handlers.userVO'
+      message:
+        type: string
+    type: object
+  handlers.judgeCase:
+    properties:
+      input:
+        type: string
+      output:
+        type: string
+    type: object
+  handlers.judgeConfig:
+    properties:
+      memoryLimit:
+        type: integer
+      stackLimit:
+        type: integer
+      timeLimit:
+        type: integer
+    type: object
+  handlers.loginUserVO:
+    properties:
+      id:
+        type: integer
+      token:
+        type: string
+      userAccount:
+        type: string
+      userAvatar:
+        type: string
+      userName:
+        type: string
+      userProfile:
+        type: string
+      userRole:
+        type: string
+    type: object
+  handlers.postAddRequest:
+    properties:
+      content:
+        type: string
+      tags:
+        items:
+          type: string
+        type: array
+      title:
+        type: string
+    type: object
+  handlers.postEditRequest:
+    properties:
+      content:
+        type: string
+      id:
+        type: integer
+      tags:
+        items:
+          type: string
+        type: array
+      title:
+        type: string
+    type: object
+  handlers.postQueryRequest:
+    properties:
+      content:
+        type: string
+      current:
+        type: integer
+      pageSize:
+        type: integer
+      searchText:
+        type: string
+      title:
+        type: string
+      userId:
+        type: integer
+    type: object
+  handlers.postUpdateRequest:
+    properties:
+      content:
+        type: string
+      id:
+        type: integer
+      tags:
+        items:
+          type: string
+        type: array
+      title:
+        type: string
+    type: object
+  handlers.postVO:
+    properties:
+      content:
+        type: string
+      createTime:
+        type: string
+      favourNum:
+        type: integer
+      id:
+        type: integer
+      tags:
+        items:
+          type: string
+        type: array
+      thumbNum:
+        type: integer
+      title:
+        type: string
+      userId:
+        type: integer
+    type: object
+  handlers.questionAddRequest:
+    properties:
+      answer:
+        type: string
+      content:
+        type: string
+      judgeCase:
+        items:
+          $ref: '#/definitions/handlers.judgeCase'
+        type: array
+      judgeConfig:
+        $ref: '#/definitions/handlers.judgeConfig'
+      tags:
+        items:
+          type: string
+        type: array
+      title:
+        type: string
+    type: object
+  handlers.questionEditRequest:
+    properties:
+      answer:
+        type: string
+      content:
+        type: string
+      id:
+        type: integer
+      judgeCase:
+        items:
+          $ref: '#/definitions/handlers.judgeCase'
+        type: array
+      judgeConfig:
+        $ref: '#/definitions/handlers.judgeConfig'
+      tags:
+        items:
+          type: string
+        type: array
+      title:
+        type: string
+    type: object
+  handlers.questionQueryRequest:
+    properties:
+      content:
+        type: string
+      current:
+        type: integer
+      pageSize:
+        type: integer
+      searchText:
+        type: string
+      title:
+        type: string
+      userId:
+        type: integer
+    type: object
+  handlers.questionSubmitAddRequest:
+    properties:
+      code:
+        type: string
+      language:
+        type: string
+      questionId:
+        type: integer
+    type: object
+  handlers.questionSubmitQueryRequest:
+    properties:
+      current:
+        type: integer
+      pageSize:
+        type: integer
+      questionId:
+        type: integer
+      userId:
+        type: integer
+    type: object
+  handlers.questionSubmitVO:
+    properties:
+      createTime:
+        type: string
+      id:
+        type: integer
+      language:
+        type: string
+      questionId:
+        type: integer
+      status:
+        type: integer
+      userId:
+        type: integer
+    type: object
+  handlers.questionUpdateRequest:
+    properties:
+      answer:
+        type: string
+      content:
+        type: string
+      id:
+        type: integer
+      judgeCase:
+        items:
+          $ref: '#/definitions/handlers.judgeCase'
+        type: array
+      judgeConfig:
+        $ref: '#/definitions/handlers.judgeConfig'
+      tags:
+        items:
+          type: string
+        type: array
+      title:
+        type: string
+    type: object
+  handlers.questionVO:
+    properties:
+      acceptedNum:
+        type: integer
+      content:
+        type: string
+      createTime:
+        type: string
+      favourNum:
+        type: integer
+      id:
+        type: integer
+      judgeConfig:
+        $ref: '#/definitions/handlers.judgeConfig'
+      submitNum:
+        type: integer
+      tags:
+        items:
+          type: string
+        type: array
+      thumbNum:
+        type: integer
+      title:
+        type: string
+      userId:
+        type: integer
+    type: object
+  handlers.userAddRequest:
+    properties:
+      userAccount:
+        type: string
+      userAvatar:
+        type: string
+      userName:
+        type: string
+      userPassword:
+        type: string
+      userProfile:
+        type: string
+      userRole:
+        type: string
+    type: object
+  handlers.userLoginRequest:
+    properties:
+      userAccount:
+        type: string
+      userPassword:
+        type: string
+    type: object
+  handlers.userQueryRequest:
+    properties:
+      current:
+        type: integer
+      pageSize:
+        type: integer
+      userAccount:
+        type: string
+      userName:
+        type: string
+      userRole:
+        type: string
+    type: object
+  handlers.userRegisterRequest:
+    properties:
+      checkPassword:
+        type: string
+      userAccount:
+        type: string
+      userPassword:
+        type: string
+    type: object
+  handlers.userUpdateMyRequest:
+    properties:
+      userAvatar:
+        type: string
+      userName:
+        type: string
+      userProfile:
+        type: string
+    type: object
+  handlers.userUpdateRequest:
+    properties:
+      id:
+        type: integer
+      userAvatar:
+        type: string
+      userName:
+        type: string
+      userProfile:
+        type: string
+      userRole:
+        type: string
+    type: object
+  handlers.userVO:
+    properties:
+      id:
+        type: integer
+      userAccount:
+        type: string
+      userAvatar:
+        type: string
+      userName:
+        type: string
+      userProfile:
+        type: string
+      userRole:
+        type: string
+    type: object
+  models.Question:
+    properties:
+      acceptedNum:
+        type: integer
+      answer:
+        type: string
+      content:
+        type: string
+      createTime:
+        type: string
+      favourNum:
+        type: integer
+      id:
+        type: integer
+      judgeCase:
+        type: string
+      judgeConfig:
+        type: string
+      submitNum:
+        type: integer
+      tags:
+        type: string
+      thumbNum:
+        type: integer
+      title:
+        type: string
+      updateTime:
+        type: string
+      userId:
+        type: integer
+    type: object
+  models.User:
+    properties:
+      createTime:
+        type: string
+      id:
+        type: integer
+      updateTime:
+        type: string
+      userAccount:
+        type: string
+      userAvatar:
+        type: string
+      userEmail:
+        type: string
+      userName:
+        type: string
+      userProfile:
+        type: string
+      userRole:
+        type: string
+    type: object
+  utils.PageResult-handlers_postVO:
+    properties:
+      current:
+        type: integer
+      pageSize:
+        type: integer
+      records:
+        items:
+          $ref: '#/definitions/handlers.postVO'
+        type: array
+      total:
+        type: integer
+    type: object
+  utils.PageResult-handlers_questionSubmitVO:
+    properties:
+      current:
+        type: integer
+      pageSize:
+        type: integer
+      records:
+        items:
+          $ref: '#/definitions/handlers.questionSubmitVO'
+        type: array
+      total:
+        type: integer
+    type: object
+  utils.PageResult-handlers_questionVO:
+    properties:
+      current:
+        type: integer
+      pageSize:
+        type: integer
+      records:
+        items:
+          $ref: '#/definitions/handlers.questionVO'
+        type: array
+      total:
+        type: integer
+    type: object
+  utils.PageResult-handlers_userVO:
+    properties:
+      current:
+        type: integer
+      pageSize:
+        type: integer
+      records:
+        items:
+          $ref: '#/definitions/handlers.userVO'
+        type: array
+      total:
+        type: integer
+    type: object
+  utils.PageResult-models_Question:
+    properties:
+      current:
+        type: integer
+      pageSize:
+        type: integer
+      records:
+        items:
+          $ref: '#/definitions/models.Question'
+        type: array
+      total:
+        type: integer
+    type: object
+  utils.PageResult-models_User:
+    properties:
+      current:
+        type: integer
+      pageSize:
+        type: integer
+      records:
+        items:
+          $ref: '#/definitions/models.User'
+        type: array
+      total:
+        type: integer
+    type: object
+  utils.Response:
+    properties:
+      code:
+        type: integer
+      data: {}
+      message:
+        type: string
+    type: object
+host: http://127.0.0.1:8101
+info:
+  contact:
+    email: support@swagger.io
+    name: API Support
+    url: http://www.swagger.io/support
+  description: Go OJ 后端 API
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms/
+  title: Go OJ API
+  version: "1.0"
+paths:
+  /:
+    get:
+      consumes:
+      - application/json
+      description: 检查服务器是否正常运行
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.StringResponse'
+      summary: 运行检查
+      tags:
+      - health
+  /post/add:
+    post:
+      consumes:
+      - application/json
+      description: 创建新的帖子
+      parameters:
+      - description: 帖子信息
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.postAddRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.UserIDResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.Response'
+      summary: 添加帖子
+      tags:
+      - post
+  /post/delete:
+    post:
+      consumes:
+      - application/json
+      description: 删除指定帖子
+      parameters:
+      - description: 帖子ID
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.IDRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.BoolResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.Response'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/utils.Response'
+      summary: 删除帖子
+      tags:
+      - post
+  /post/edit:
+    post:
+      consumes:
+      - application/json
+      description: 编辑用户创建的帖子
+      parameters:
+      - description: 帖子编辑信息
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.postEditRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.BoolResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.Response'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/utils.Response'
+      summary: 编辑帖子
+      tags:
+      - post
+  /post/favour/list/by/user:
+    post:
+      consumes:
+      - application/json
+      description: 获取指定用户收藏的帖子列表
+      parameters:
+      - description: 用户ID和分页条件
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.UserIDAndPageRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.PostVOListPageResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.Response'
+      summary: 获取用户收藏列表
+      tags:
+      - post
+  /post/favour/list/my:
+    post:
+      consumes:
+      - application/json
+      description: 获取当前用户收藏的帖子列表
+      parameters:
+      - description: 查询条件
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.postQueryRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.PostVOListPageResponse'
+      summary: 获取我的收藏
+      tags:
+      - post
+  /post/favour/toggle:
+    post:
+      consumes:
+      - application/json
+      description: 收藏或取消收藏帖子
+      parameters:
+      - description: 帖子ID
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.PostIDRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.IntResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.Response'
+      summary: 切换帖子收藏
+      tags:
+      - post
+  /post/get/vo:
+    get:
+      consumes:
+      - application/json
+      description: 获取帖子信息（公开展示）
+      parameters:
+      - description: 帖子ID
+        in: query
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.PostVOResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.Response'
+      summary: 获取帖子详情
+      tags:
+      - post
+  /post/list/my/page/vo:
+    post:
+      consumes:
+      - application/json
+      description: 分页获取当前用户创建的帖子列表
+      parameters:
+      - description: 查询条件
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.postQueryRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.PostVOListPageResponse'
+      summary: 获取我的帖子列表
+      tags:
+      - post
+  /post/list/page/vo:
+    post:
+      consumes:
+      - application/json
+      description: 分页获取帖子列表（支持搜索和过滤）
+      parameters:
+      - description: 查询条件
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.postQueryRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.PostVOListPageResponse'
+      summary: 获取帖子列表
+      tags:
+      - post
+  /post/search/page/vo:
+    post:
+      consumes:
+      - application/json
+      description: 搜索帖子内容
+      parameters:
+      - description: 搜索条件
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.postQueryRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.PostVOListPageResponse'
+      summary: 搜索帖子
+      tags:
+      - post
+  /post/thumb/toggle:
+    post:
+      consumes:
+      - application/json
+      description: 点赞或取消点赞帖子
+      parameters:
+      - description: 帖子ID
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.PostIDRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.IntResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.Response'
+      summary: 切换帖子点赞
+      tags:
+      - post
+  /post/update:
+    post:
+      consumes:
+      - application/json
+      description: 更新帖子信息
+      parameters:
+      - description: 帖子更新信息
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.postUpdateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.BoolResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.Response'
+      summary: 更新帖子
+      tags:
+      - post
+  /question/add:
+    post:
+      consumes:
+      - application/json
+      description: 创建新的编程题目
+      parameters:
+      - description: 题目信息
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.questionAddRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.UserIDResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.Response'
+      summary: 添加题目
+      tags:
+      - question
+  /question/delete:
+    post:
+      consumes:
+      - application/json
+      description: 删除指定题目
+      parameters:
+      - description: 题目ID
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.IDRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.BoolResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.Response'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/utils.Response'
+      summary: 删除题目
+      tags:
+      - question
+  /question/edit:
+    post:
+      consumes:
+      - application/json
+      description: 编辑用户创建的题目
+      parameters:
+      - description: 题目编辑信息
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.questionEditRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.BoolResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.Response'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/utils.Response'
+      summary: 编辑题目
+      tags:
+      - question
+  /question/get:
+    get:
+      consumes:
+      - application/json
+      description: 获取题目完整信息（包括代码和配置）
+      parameters:
+      - description: 题目ID
+        in: query
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.QuestionModelResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/utils.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.Response'
+      summary: 获取题目详情
+      tags:
+      - question
+  /question/get/vo:
+    get:
+      consumes:
+      - application/json
+      description: 获取题目信息（不包括代码和详细答案）
+      parameters:
+      - description: 题目ID
+        in: query
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.QuestionVOResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.Response'
+      summary: 获取题目（公开信息）
+      tags:
+      - question
+  /question/list/my/page/vo:
+    post:
+      consumes:
+      - application/json
+      description: 分页获取当前用户创建的题目列表
+      parameters:
+      - description: 查询条件
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.questionQueryRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.QuestionVOListPageResponse'
+      summary: 获取我的题目列表
+      tags:
+      - question
+  /question/list/page:
+    post:
+      consumes:
+      - application/json
+      description: 分页获取题目列表（包含所有信息）
+      parameters:
+      - description: 查询条件
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.questionQueryRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.QuestionListPageResponse'
+      summary: 获取题目列表（完整）
+      tags:
+      - question
+  /question/list/page/vo:
+    post:
+      consumes:
+      - application/json
+      description: 分页获取题目列表（公开信息）
+      parameters:
+      - description: 查询条件
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.questionQueryRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.QuestionVOListPageResponse'
+      summary: 获取题目列表
+      tags:
+      - question
+  /question/submit/do:
+    post:
+      consumes:
+      - application/json
+      description: 提交编程题目的代码
+      parameters:
+      - description: 提交信息
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.questionSubmitAddRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.UserIDResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.Response'
+      summary: 提交题目
+      tags:
+      - questionSubmit
+  /question/submit/list/page:
+    post:
+      consumes:
+      - application/json
+      description: 分页获取题目提交记录
+      parameters:
+      - description: 查询条件
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.questionSubmitQueryRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.QuestionSubmitVOListPageResponse'
+      summary: 获取提交记录列表
+      tags:
+      - questionSubmit
+  /question/update:
+    post:
+      consumes:
+      - application/json
+      description: 更新题目信息
+      parameters:
+      - description: 题目更新信息
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.questionUpdateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.BoolResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.Response'
+      summary: 更新题目
+      tags:
+      - question
+  /user/add:
+    post:
+      consumes:
+      - application/json
+      description: 管理员创建新用户
+      parameters:
+      - description: 用户信息
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.userAddRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.UserIDResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.Response'
+      summary: 添加用户
+      tags:
+      - user
+  /user/delete:
+    post:
+      consumes:
+      - application/json
+      description: 管理员删除用户
+      parameters:
+      - description: 用户ID
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.IDRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.BoolResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.Response'
+      summary: 删除用户
+      tags:
+      - user
+  /user/get/by/id:
+    get:
+      consumes:
+      - application/json
+      description: 根据ID获取用户完整信息
+      parameters:
+      - description: 用户ID
+        in: query
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.UserModelResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.Response'
+      summary: 获取用户详情
+      tags:
+      - user
+  /user/get/login:
+    get:
+      consumes:
+      - application/json
+      description: 获取已登录用户的信息
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.LoginUserVOResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.Response'
+      summary: 获取当前用户
+      tags:
+      - user
+  /user/get/vo/by/id:
+    get:
+      consumes:
+      - application/json
+      description: 根据ID获取用户公开信息（不含敏感字段）
+      parameters:
+      - description: 用户ID
+        in: query
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.UserVOResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.Response'
+      summary: 获取用户公开信息
+      tags:
+      - user
+  /user/list/page:
+    post:
+      consumes:
+      - application/json
+      description: 分页获取所有用户
+      parameters:
+      - description: 查询条件
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.userQueryRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.UserListPageResponse'
+      summary: 获取用户列表
+      tags:
+      - user
+  /user/list/page/vo:
+    post:
+      consumes:
+      - application/json
+      description: 分页获取所有用户的公开信息
+      parameters:
+      - description: 查询条件
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.userQueryRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.UserVOListPageResponse'
+      summary: 获取用户列表（公开信息）
+      tags:
+      - user
+  /user/login:
+    post:
+      consumes:
+      - application/json
+      description: 用户账号密码登录
+      parameters:
+      - description: 登录请求
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.userLoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.LoginUserVOResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.Response'
+      summary: 用户登录
+      tags:
+      - user
+  /user/logout:
+    post:
+      consumes:
+      - application/json
+      description: 清除用户token
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.BoolResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.Response'
+      summary: 用户登出
+      tags:
+      - user
+  /user/register:
+    post:
+      consumes:
+      - application/json
+      description: 用户账号密码注册
+      parameters:
+      - description: 注册请求
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.userRegisterRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.UserIDResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.Response'
+      summary: 用户注册
+      tags:
+      - user
+  /user/update:
+    post:
+      consumes:
+      - application/json
+      description: 管理员更新用户信息
+      parameters:
+      - description: 用户更新信息
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.userUpdateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.BoolResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.Response'
+      summary: 更新用户
+      tags:
+      - user
+  /user/update/my:
+    post:
+      consumes:
+      - application/json
+      description: 用户更新自己的信息
+      parameters:
+      - description: 个人信息
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.userUpdateMyRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.BoolResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.Response'
+      summary: 更新个人信息
+      tags:
+      - user
+swagger: "2.0"
