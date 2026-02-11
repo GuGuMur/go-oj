@@ -75,26 +75,6 @@ type QuestionVOListPageResponse struct {
 	Message string                       `json:"message"`
 }
 
-// ========== Post Responses ==========
-
-type PostVOResponse struct {
-	Code    int    `json:"code"`
-	Data    postVO `json:"data"`
-	Message string `json:"message"`
-}
-
-type PostVOListPageResponse struct {
-	Code    int                      `json:"code"`
-	Data    utils.PageResult[postVO] `json:"data"`
-	Message string                   `json:"message"`
-}
-
-type IntResponse struct {
-	Code    int    `json:"code"`
-	Data    int    `json:"data"`
-	Message string `json:"message"`
-}
-
 // ========== Question Submit Responses ==========
 
 type QuestionSubmitVOResponse struct {
@@ -119,10 +99,6 @@ type StringResponse struct {
 
 type IDRequest struct {
 	ID uint `json:"id"`
-}
-
-type PostIDRequest struct {
-	PostID uint `json:"postId"`
 }
 
 type UserIDAndPageRequest struct {

@@ -5,13 +5,15 @@ import type { FormInst, FormRules } from 'naive-ui'
 import { NButton, NCard, NCheckbox, NForm, NFormItem, NInput, useMessage } from 'naive-ui'
 import { postUserLogin } from '@/client'
 import { useUserInfoStore } from '@/stores/userInfo'
+import { useToken } from '@/composables/useStorage'
 import { storeToRefs } from 'pinia'
 
 const message = useMessage()
 const route = useRoute()
 const router = useRouter()
 const userInfoStore = useUserInfoStore()
-const { userInfo, isLoggedIn } = storeToRefs(userInfoStore)
+const { userInfo } = storeToRefs(userInfoStore)
+const { setTokenValue } = useToken()
 
 const formRef = ref<FormInst | null>(null)
 const model = ref({
@@ -40,7 +42,8 @@ const handleSubmit = () => {
         body: {
           userAccount: model.value.account,
           userPassword: model.value.password,
-        }
+          remember: model.value.remember,
+        } as any
       })
 
       if (response.data?.code !== 0) {
@@ -49,9 +52,17 @@ const handleSubmit = () => {
       }
 
       if (response.data?.data) {
+        // 保存 token
+        const token = response.data.data.token as string
+        if (token) {
+          setTokenValue(token)
+        }
+
+        // 保存用户信息
         userInfo.value = {
-          username: response.data.data.userName as string,
-          token: response.data.data.token as string,
+          id: response.data.data.id as number,
+          userAccount: response.data.data.userAccount as string,
+          userName: response.data.data.userName as string,
           role: response.data.data.userRole as string,
         }
         message.success('登录成功！')

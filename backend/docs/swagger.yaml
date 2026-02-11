@@ -14,44 +14,12 @@ definitions:
       id:
         type: integer
     type: object
-  handlers.IntResponse:
-    properties:
-      code:
-        type: integer
-      data:
-        type: integer
-      message:
-        type: string
-    type: object
   handlers.LoginUserVOResponse:
     properties:
       code:
         type: integer
       data:
         $ref: '#/definitions/handlers.loginUserVO'
-      message:
-        type: string
-    type: object
-  handlers.PostIDRequest:
-    properties:
-      postId:
-        type: integer
-    type: object
-  handlers.PostVOListPageResponse:
-    properties:
-      code:
-        type: integer
-      data:
-        $ref: '#/definitions/utils.PageResult-handlers_postVO'
-      message:
-        type: string
-    type: object
-  handlers.PostVOResponse:
-    properties:
-      code:
-        type: integer
-      data:
-        $ref: '#/definitions/handlers.postVO'
       message:
         type: string
     type: object
@@ -108,15 +76,6 @@ definitions:
         type: string
       message:
         type: string
-    type: object
-  handlers.UserIDAndPageRequest:
-    properties:
-      current:
-        type: integer
-      pageSize:
-        type: integer
-      userId:
-        type: integer
     type: object
   handlers.UserIDResponse:
     properties:
@@ -195,79 +154,6 @@ definitions:
         type: string
       userRole:
         type: string
-    type: object
-  handlers.postAddRequest:
-    properties:
-      content:
-        type: string
-      tags:
-        items:
-          type: string
-        type: array
-      title:
-        type: string
-    type: object
-  handlers.postEditRequest:
-    properties:
-      content:
-        type: string
-      id:
-        type: integer
-      tags:
-        items:
-          type: string
-        type: array
-      title:
-        type: string
-    type: object
-  handlers.postQueryRequest:
-    properties:
-      content:
-        type: string
-      current:
-        type: integer
-      pageSize:
-        type: integer
-      searchText:
-        type: string
-      title:
-        type: string
-      userId:
-        type: integer
-    type: object
-  handlers.postUpdateRequest:
-    properties:
-      content:
-        type: string
-      id:
-        type: integer
-      tags:
-        items:
-          type: string
-        type: array
-      title:
-        type: string
-    type: object
-  handlers.postVO:
-    properties:
-      content:
-        type: string
-      createTime:
-        type: string
-      favourNum:
-        type: integer
-      id:
-        type: integer
-      tags:
-        items:
-          type: string
-        type: array
-      thumbNum:
-        type: integer
-      title:
-        type: string
-      userId:
-        type: integer
     type: object
   handlers.questionAddRequest:
     properties:
@@ -424,6 +310,8 @@ definitions:
     type: object
   handlers.userLoginRequest:
     properties:
+      remember:
+        type: boolean
       userAccount:
         type: string
       userPassword:
@@ -540,19 +428,6 @@ definitions:
       userRole:
         type: string
     type: object
-  utils.PageResult-handlers_postVO:
-    properties:
-      current:
-        type: integer
-      pageSize:
-        type: integer
-      records:
-        items:
-          $ref: '#/definitions/handlers.postVO'
-        type: array
-      total:
-        type: integer
-    type: object
   utils.PageResult-handlers_questionSubmitVO:
     properties:
       current:
@@ -655,309 +530,6 @@ paths:
       summary: 运行检查
       tags:
       - health
-  /post/add:
-    post:
-      consumes:
-      - application/json
-      description: 创建新的帖子
-      parameters:
-      - description: 帖子信息
-        in: body
-        name: request
-        required: true
-        schema:
-          $ref: '#/definitions/handlers.postAddRequest'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/handlers.UserIDResponse'
-        "400":
-          description: Bad Request
-          schema:
-            $ref: '#/definitions/utils.Response'
-      summary: 添加帖子
-      tags:
-      - post
-  /post/delete:
-    post:
-      consumes:
-      - application/json
-      description: 删除指定帖子
-      parameters:
-      - description: 帖子ID
-        in: body
-        name: request
-        required: true
-        schema:
-          $ref: '#/definitions/handlers.IDRequest'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/handlers.BoolResponse'
-        "400":
-          description: Bad Request
-          schema:
-            $ref: '#/definitions/utils.Response'
-        "403":
-          description: Forbidden
-          schema:
-            $ref: '#/definitions/utils.Response'
-      summary: 删除帖子
-      tags:
-      - post
-  /post/edit:
-    post:
-      consumes:
-      - application/json
-      description: 编辑用户创建的帖子
-      parameters:
-      - description: 帖子编辑信息
-        in: body
-        name: request
-        required: true
-        schema:
-          $ref: '#/definitions/handlers.postEditRequest'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/handlers.BoolResponse'
-        "400":
-          description: Bad Request
-          schema:
-            $ref: '#/definitions/utils.Response'
-        "403":
-          description: Forbidden
-          schema:
-            $ref: '#/definitions/utils.Response'
-      summary: 编辑帖子
-      tags:
-      - post
-  /post/favour/list/by/user:
-    post:
-      consumes:
-      - application/json
-      description: 获取指定用户收藏的帖子列表
-      parameters:
-      - description: 用户ID和分页条件
-        in: body
-        name: request
-        required: true
-        schema:
-          $ref: '#/definitions/handlers.UserIDAndPageRequest'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/handlers.PostVOListPageResponse'
-        "400":
-          description: Bad Request
-          schema:
-            $ref: '#/definitions/utils.Response'
-      summary: 获取用户收藏列表
-      tags:
-      - post
-  /post/favour/list/my:
-    post:
-      consumes:
-      - application/json
-      description: 获取当前用户收藏的帖子列表
-      parameters:
-      - description: 查询条件
-        in: body
-        name: request
-        required: true
-        schema:
-          $ref: '#/definitions/handlers.postQueryRequest'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/handlers.PostVOListPageResponse'
-      summary: 获取我的收藏
-      tags:
-      - post
-  /post/favour/toggle:
-    post:
-      consumes:
-      - application/json
-      description: 收藏或取消收藏帖子
-      parameters:
-      - description: 帖子ID
-        in: body
-        name: request
-        required: true
-        schema:
-          $ref: '#/definitions/handlers.PostIDRequest'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/handlers.IntResponse'
-        "400":
-          description: Bad Request
-          schema:
-            $ref: '#/definitions/utils.Response'
-      summary: 切换帖子收藏
-      tags:
-      - post
-  /post/get/vo:
-    get:
-      consumes:
-      - application/json
-      description: 获取帖子信息（公开展示）
-      parameters:
-      - description: 帖子ID
-        in: query
-        name: id
-        required: true
-        type: integer
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/handlers.PostVOResponse'
-        "404":
-          description: Not Found
-          schema:
-            $ref: '#/definitions/utils.Response'
-      summary: 获取帖子详情
-      tags:
-      - post
-  /post/list/my/page/vo:
-    post:
-      consumes:
-      - application/json
-      description: 分页获取当前用户创建的帖子列表
-      parameters:
-      - description: 查询条件
-        in: body
-        name: request
-        required: true
-        schema:
-          $ref: '#/definitions/handlers.postQueryRequest'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/handlers.PostVOListPageResponse'
-      summary: 获取我的帖子列表
-      tags:
-      - post
-  /post/list/page/vo:
-    post:
-      consumes:
-      - application/json
-      description: 分页获取帖子列表（支持搜索和过滤）
-      parameters:
-      - description: 查询条件
-        in: body
-        name: request
-        required: true
-        schema:
-          $ref: '#/definitions/handlers.postQueryRequest'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/handlers.PostVOListPageResponse'
-      summary: 获取帖子列表
-      tags:
-      - post
-  /post/search/page/vo:
-    post:
-      consumes:
-      - application/json
-      description: 搜索帖子内容
-      parameters:
-      - description: 搜索条件
-        in: body
-        name: request
-        required: true
-        schema:
-          $ref: '#/definitions/handlers.postQueryRequest'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/handlers.PostVOListPageResponse'
-      summary: 搜索帖子
-      tags:
-      - post
-  /post/thumb/toggle:
-    post:
-      consumes:
-      - application/json
-      description: 点赞或取消点赞帖子
-      parameters:
-      - description: 帖子ID
-        in: body
-        name: request
-        required: true
-        schema:
-          $ref: '#/definitions/handlers.PostIDRequest'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/handlers.IntResponse'
-        "400":
-          description: Bad Request
-          schema:
-            $ref: '#/definitions/utils.Response'
-      summary: 切换帖子点赞
-      tags:
-      - post
-  /post/update:
-    post:
-      consumes:
-      - application/json
-      description: 更新帖子信息
-      parameters:
-      - description: 帖子更新信息
-        in: body
-        name: request
-        required: true
-        schema:
-          $ref: '#/definitions/handlers.postUpdateRequest'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/handlers.BoolResponse'
-        "400":
-          description: Bad Request
-          schema:
-            $ref: '#/definitions/utils.Response'
-      summary: 更新帖子
-      tags:
-      - post
   /question/add:
     post:
       consumes:
@@ -1437,7 +1009,7 @@ paths:
     post:
       consumes:
       - application/json
-      description: 清除用户token
+      description: 用户登出（JWT无需服务器端清除）
       produces:
       - application/json
       responses:

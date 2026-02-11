@@ -14,31 +14,9 @@ export type HandlersIdRequest = {
     id?: number;
 };
 
-export type HandlersIntResponse = {
-    code?: number;
-    data?: number;
-    message?: string;
-};
-
 export type HandlersLoginUserVoResponse = {
     code?: number;
     data?: HandlersLoginUserVo;
-    message?: string;
-};
-
-export type HandlersPostIdRequest = {
-    postId?: number;
-};
-
-export type HandlersPostVoListPageResponse = {
-    code?: number;
-    data?: UtilsPageResultHandlersPostVo;
-    message?: string;
-};
-
-export type HandlersPostVoResponse = {
-    code?: number;
-    data?: HandlersPostVo;
     message?: string;
 };
 
@@ -76,12 +54,6 @@ export type HandlersStringResponse = {
     code?: number;
     data?: string;
     message?: string;
-};
-
-export type HandlersUserIdAndPageRequest = {
-    current?: number;
-    pageSize?: number;
-    userId?: number;
 };
 
 export type HandlersUserIdResponse = {
@@ -133,46 +105,6 @@ export type HandlersLoginUserVo = {
     userName?: string;
     userProfile?: string;
     userRole?: string;
-};
-
-export type HandlersPostAddRequest = {
-    content?: string;
-    tags?: Array<string>;
-    title?: string;
-};
-
-export type HandlersPostEditRequest = {
-    content?: string;
-    id?: number;
-    tags?: Array<string>;
-    title?: string;
-};
-
-export type HandlersPostQueryRequest = {
-    content?: string;
-    current?: number;
-    pageSize?: number;
-    searchText?: string;
-    title?: string;
-    userId?: number;
-};
-
-export type HandlersPostUpdateRequest = {
-    content?: string;
-    id?: number;
-    tags?: Array<string>;
-    title?: string;
-};
-
-export type HandlersPostVo = {
-    content?: string;
-    createTime?: string;
-    favourNum?: number;
-    id?: number;
-    tags?: Array<string>;
-    thumbNum?: number;
-    title?: string;
-    userId?: number;
 };
 
 export type HandlersQuestionAddRequest = {
@@ -259,6 +191,7 @@ export type HandlersUserAddRequest = {
 };
 
 export type HandlersUserLoginRequest = {
+    remember?: boolean;
     userAccount?: string;
     userPassword?: string;
 };
@@ -329,13 +262,6 @@ export type ModelsUser = {
     userRole?: string;
 };
 
-export type UtilsPageResultHandlersPostVo = {
-    current?: number;
-    pageSize?: number;
-    records?: Array<HandlersPostVo>;
-    total?: number;
-};
-
 export type UtilsPageResultHandlersQuestionSubmitVo = {
     current?: number;
     pageSize?: number;
@@ -392,316 +318,6 @@ export type GetResponses = {
 };
 
 export type GetResponse = GetResponses[keyof GetResponses];
-
-export type PostPostAddData = {
-    /**
-     * 帖子信息
-     */
-    body: HandlersPostAddRequest;
-    path?: never;
-    query?: never;
-    url: '/post/add';
-};
-
-export type PostPostAddErrors = {
-    /**
-     * Bad Request
-     */
-    400: UtilsResponse;
-};
-
-export type PostPostAddError = PostPostAddErrors[keyof PostPostAddErrors];
-
-export type PostPostAddResponses = {
-    /**
-     * OK
-     */
-    200: HandlersUserIdResponse;
-};
-
-export type PostPostAddResponse = PostPostAddResponses[keyof PostPostAddResponses];
-
-export type PostPostDeleteData = {
-    /**
-     * 帖子ID
-     */
-    body: HandlersIdRequest;
-    path?: never;
-    query?: never;
-    url: '/post/delete';
-};
-
-export type PostPostDeleteErrors = {
-    /**
-     * Bad Request
-     */
-    400: UtilsResponse;
-    /**
-     * Forbidden
-     */
-    403: UtilsResponse;
-};
-
-export type PostPostDeleteError = PostPostDeleteErrors[keyof PostPostDeleteErrors];
-
-export type PostPostDeleteResponses = {
-    /**
-     * OK
-     */
-    200: HandlersBoolResponse;
-};
-
-export type PostPostDeleteResponse = PostPostDeleteResponses[keyof PostPostDeleteResponses];
-
-export type PostPostEditData = {
-    /**
-     * 帖子编辑信息
-     */
-    body: HandlersPostEditRequest;
-    path?: never;
-    query?: never;
-    url: '/post/edit';
-};
-
-export type PostPostEditErrors = {
-    /**
-     * Bad Request
-     */
-    400: UtilsResponse;
-    /**
-     * Forbidden
-     */
-    403: UtilsResponse;
-};
-
-export type PostPostEditError = PostPostEditErrors[keyof PostPostEditErrors];
-
-export type PostPostEditResponses = {
-    /**
-     * OK
-     */
-    200: HandlersBoolResponse;
-};
-
-export type PostPostEditResponse = PostPostEditResponses[keyof PostPostEditResponses];
-
-export type PostPostFavourListByUserData = {
-    /**
-     * 用户ID和分页条件
-     */
-    body: HandlersUserIdAndPageRequest;
-    path?: never;
-    query?: never;
-    url: '/post/favour/list/by/user';
-};
-
-export type PostPostFavourListByUserErrors = {
-    /**
-     * Bad Request
-     */
-    400: UtilsResponse;
-};
-
-export type PostPostFavourListByUserError = PostPostFavourListByUserErrors[keyof PostPostFavourListByUserErrors];
-
-export type PostPostFavourListByUserResponses = {
-    /**
-     * OK
-     */
-    200: HandlersPostVoListPageResponse;
-};
-
-export type PostPostFavourListByUserResponse = PostPostFavourListByUserResponses[keyof PostPostFavourListByUserResponses];
-
-export type PostPostFavourListMyData = {
-    /**
-     * 查询条件
-     */
-    body: HandlersPostQueryRequest;
-    path?: never;
-    query?: never;
-    url: '/post/favour/list/my';
-};
-
-export type PostPostFavourListMyResponses = {
-    /**
-     * OK
-     */
-    200: HandlersPostVoListPageResponse;
-};
-
-export type PostPostFavourListMyResponse = PostPostFavourListMyResponses[keyof PostPostFavourListMyResponses];
-
-export type PostPostFavourToggleData = {
-    /**
-     * 帖子ID
-     */
-    body: HandlersPostIdRequest;
-    path?: never;
-    query?: never;
-    url: '/post/favour/toggle';
-};
-
-export type PostPostFavourToggleErrors = {
-    /**
-     * Bad Request
-     */
-    400: UtilsResponse;
-};
-
-export type PostPostFavourToggleError = PostPostFavourToggleErrors[keyof PostPostFavourToggleErrors];
-
-export type PostPostFavourToggleResponses = {
-    /**
-     * OK
-     */
-    200: HandlersIntResponse;
-};
-
-export type PostPostFavourToggleResponse = PostPostFavourToggleResponses[keyof PostPostFavourToggleResponses];
-
-export type GetPostGetVoData = {
-    body?: never;
-    path?: never;
-    query: {
-        /**
-         * 帖子ID
-         */
-        id: number;
-    };
-    url: '/post/get/vo';
-};
-
-export type GetPostGetVoErrors = {
-    /**
-     * Not Found
-     */
-    404: UtilsResponse;
-};
-
-export type GetPostGetVoError = GetPostGetVoErrors[keyof GetPostGetVoErrors];
-
-export type GetPostGetVoResponses = {
-    /**
-     * OK
-     */
-    200: HandlersPostVoResponse;
-};
-
-export type GetPostGetVoResponse = GetPostGetVoResponses[keyof GetPostGetVoResponses];
-
-export type PostPostListMyPageVoData = {
-    /**
-     * 查询条件
-     */
-    body: HandlersPostQueryRequest;
-    path?: never;
-    query?: never;
-    url: '/post/list/my/page/vo';
-};
-
-export type PostPostListMyPageVoResponses = {
-    /**
-     * OK
-     */
-    200: HandlersPostVoListPageResponse;
-};
-
-export type PostPostListMyPageVoResponse = PostPostListMyPageVoResponses[keyof PostPostListMyPageVoResponses];
-
-export type PostPostListPageVoData = {
-    /**
-     * 查询条件
-     */
-    body: HandlersPostQueryRequest;
-    path?: never;
-    query?: never;
-    url: '/post/list/page/vo';
-};
-
-export type PostPostListPageVoResponses = {
-    /**
-     * OK
-     */
-    200: HandlersPostVoListPageResponse;
-};
-
-export type PostPostListPageVoResponse = PostPostListPageVoResponses[keyof PostPostListPageVoResponses];
-
-export type PostPostSearchPageVoData = {
-    /**
-     * 搜索条件
-     */
-    body: HandlersPostQueryRequest;
-    path?: never;
-    query?: never;
-    url: '/post/search/page/vo';
-};
-
-export type PostPostSearchPageVoResponses = {
-    /**
-     * OK
-     */
-    200: HandlersPostVoListPageResponse;
-};
-
-export type PostPostSearchPageVoResponse = PostPostSearchPageVoResponses[keyof PostPostSearchPageVoResponses];
-
-export type PostPostThumbToggleData = {
-    /**
-     * 帖子ID
-     */
-    body: HandlersPostIdRequest;
-    path?: never;
-    query?: never;
-    url: '/post/thumb/toggle';
-};
-
-export type PostPostThumbToggleErrors = {
-    /**
-     * Bad Request
-     */
-    400: UtilsResponse;
-};
-
-export type PostPostThumbToggleError = PostPostThumbToggleErrors[keyof PostPostThumbToggleErrors];
-
-export type PostPostThumbToggleResponses = {
-    /**
-     * OK
-     */
-    200: HandlersIntResponse;
-};
-
-export type PostPostThumbToggleResponse = PostPostThumbToggleResponses[keyof PostPostThumbToggleResponses];
-
-export type PostPostUpdateData = {
-    /**
-     * 帖子更新信息
-     */
-    body: HandlersPostUpdateRequest;
-    path?: never;
-    query?: never;
-    url: '/post/update';
-};
-
-export type PostPostUpdateErrors = {
-    /**
-     * Bad Request
-     */
-    400: UtilsResponse;
-};
-
-export type PostPostUpdateError = PostPostUpdateErrors[keyof PostPostUpdateErrors];
-
-export type PostPostUpdateResponses = {
-    /**
-     * OK
-     */
-    200: HandlersBoolResponse;
-};
-
-export type PostPostUpdateResponse = PostPostUpdateResponses[keyof PostPostUpdateResponses];
 
 export type PostQuestionAddData = {
     /**

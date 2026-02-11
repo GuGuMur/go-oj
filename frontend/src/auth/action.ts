@@ -1,6 +1,8 @@
 import router from "@/router";
 import { ACCESS_ENUM } from "./model";
 import { type UserInfo } from "@/stores/userInfo";
+import { useToken } from "@/composables/useStorage";
+
 export const checkAuth = (user: UserInfo | null, requiredAccess = ACCESS_ENUM.NOT_LOGIN) => {
   const userAccess = user?.role ?? ACCESS_ENUM.NOT_LOGIN;
 
@@ -15,3 +17,9 @@ export const checkAuth = (user: UserInfo | null, requiredAccess = ACCESS_ENUM.NO
       return false;
   }
 }
+
+export const logout = () => {
+  const { clearToken } = useToken()
+  clearToken()
+}
+

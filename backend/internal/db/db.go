@@ -21,9 +21,6 @@ func InitSQLite(dbPath string) (*gorm.DB, error) {
 	}
 	if err := database.AutoMigrate(
 		&models.User{},
-		&models.Post{},
-		&models.PostThumb{},
-		&models.PostFavour{},
 		&models.Question{},
 		&models.QuestionSubmit{},
 	); err != nil {

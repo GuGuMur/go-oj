@@ -2,21 +2,21 @@
 import { onMounted, ref } from 'vue'
 import { NButton, NCard, NForm, NFormItem, NInput, NSkeleton, useMessage } from 'naive-ui'
 import { getUserGetLogin, postUserUpdateMy } from '@/client'
-import { useClipboard } from '@vueuse/core'
+import { useUserInfoStore } from '@/stores/userInfo'
+import { storeToRefs } from 'pinia'
 
 const message = useMessage()
 const loading = ref(false)
 const saving = ref(false)
+const userInfoStore = useUserInfoStore()
+const { userInfo } = storeToRefs(userInfoStore)
 
 const profile = ref({
 	userName: '',
 	userAvatar: '',
 	userProfile: '',
 	userAccount: '',
-	token: '',
 })
-
-const { copy, copied } = useClipboard()
 
 const fetchProfile = async () => {
 	loading.value = true
@@ -32,7 +32,6 @@ const fetchProfile = async () => {
 			userAvatar: data.userAvatar || '',
 			userProfile: data.userProfile || '',
 			userAccount: data.userAccount || '',
-			token: data.token || '',
 		}
 	} catch (error) {
 		message.error('获取用户信息失败')
@@ -56,18 +55,11 @@ const handleSave = async () => {
 			return
 		}
 		message.success('更新成功')
+    userInfo.value.userName = profile.value.userName
 	} catch (error) {
 		message.error('更新失败')
 	} finally {
 		saving.value = false
-	}
-}
-
-const handleCopyToken = async () => {
-	if (!profile.value.token) return
-	await copy(profile.value.token)
-	if (copied.value) {
-		message.success('Token 已复制')
 	}
 }
 
@@ -98,12 +90,6 @@ onMounted(fetchProfile)
 					</n-form-item>
 					<n-form-item label="简介">
 						<n-input v-model:value="profile.userProfile" type="textarea" :rows="3" placeholder="介绍一下自己" />
-					</n-form-item>
-					<n-form-item label="Token">
-						<div class="flex w-full items-center gap-2">
-							<n-input :value="profile.token" disabled />
-							<n-button secondary @click="handleCopyToken">复制</n-button>
-						</div>
 					</n-form-item>
 					<n-form-item>
 						<n-button type="primary" :loading="saving" @click="handleSave">保存</n-button>

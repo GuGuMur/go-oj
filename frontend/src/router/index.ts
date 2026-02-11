@@ -41,6 +41,12 @@ const router = createRouter({
       component: () => import('../views/question/QuestionListView.vue'),
     },
     {
+      path: '/question/add',
+      name: 'question-add',
+      component: () => import('../views/question/QuestionAdd.vue'),
+      meta: { requiresAdmin: true },
+    },
+    {
       path: '/question/:id',
       name: 'question-detail',
       component: () => import('../views/question/QuestionDetailView.vue'),
@@ -95,8 +101,9 @@ const router = createRouter({
 })
 
 // 路由守卫：需要登录的页面自动跳转到登录页并添加 redirect 参数
-router.beforeEach((to, from, next) => {
+router.beforeEach(async (to, from, next) => {
   const userInfoStore = useUserInfoStore()
+  await userInfoStore.fetchLoginUser()
 
   // 如果页面需要管理员权限
   if (to.meta.requiresAdmin) {

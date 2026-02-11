@@ -38,10 +38,10 @@ func main() {
 
 	// apply basic crud api on structs or table models which is specified by table name with function
 	// GenerateModel/GenerateModelAs. And generator will generate table models' code when calling Excute.
-	g.ApplyBasic(models.User{}, models.Post{}, models.PostThumb{}, models.PostFavour{}, models.Question{}, models.QuestionSubmit{})
+	g.ApplyBasic(models.User{}, models.Question{}, models.QuestionSubmit{})
 
 	// apply diy interfaces on structs or table models
-	g.ApplyInterface(func(method model.Method) {}, models.User{}, models.Post{}, models.PostThumb{}, models.PostFavour{}, models.Question{}, models.QuestionSubmit{})
+	g.ApplyInterface(func(method model.Method) {}, models.User{}, models.Question{}, models.QuestionSubmit{})
 
 	// execute the action of code generation
 	g.Execute()

@@ -12,7 +12,7 @@ import {
 	NSkeleton,
 	useMessage,
 } from 'naive-ui'
-import MonacoEditor from 'monaco-editor-vue3'
+import CodeEditor from 'monaco-editor-vue3'
 import { getQuestionGetVo, postQuestionSubmitDo, type HandlersQuestionVo } from '@/client'
 import { useLocalStorage, useWindowSize } from '@vueuse/core'
 
@@ -51,7 +51,7 @@ const editorHeight = computed(() => Math.max(360, height.value - 420))
 
 const editorOptions = {
 	fontSize: 14,
-	minimap: { enabled: false },
+	minimap: { enabled: true },
 	scrollBeyondLastLine: false,
 	automaticLayout: true,
 }
@@ -126,7 +126,7 @@ onMounted(fetchDetail)
 			<n-divider />
 
 			<div class="rounded-md border border-gray-200 overflow-hidden">
-				<MonacoEditor
+				<CodeEditor
 					v-model:value="code"
 					:language="language"
 					theme="vs-dark"

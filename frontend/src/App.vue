@@ -7,7 +7,7 @@ const route = useRoute()
 
 <template>
   <n-config-provider>
-    <n-message-provider>
+    <n-message-provider closable>
         <MainLayout />
     </n-message-provider>
   </n-config-provider>

@@ -14,9 +14,21 @@ func Register(db *gorm.DB, cfg config.Config) *gin.Engine {
 	router := gin.New()
 	router.Use(gin.Recovery())
 	router.Use(gin.Logger())
-	router.Use(cors.Default())
+
+	corsConfig := cors.DefaultConfig()
+	if len(cfg.CorsAllowOrigins) > 0 {
+		corsConfig.AllowOrigins = cfg.CorsAllowOrigins
+	}
+	corsConfig.AllowCredentials = true
+	corsConfig.AllowHeaders = []string{"Origin", "Content-Type", "Accept", "Authorization"}
+	router.Use(cors.New(corsConfig))
 
 	h := handlers.NewHandler(db, cfg)
+
+	// JWT认证中间件
+	jwtAuth := middleware.AuthMiddleware(cfg, db)
+	// 管理员权限检查中间件
+	adminAuth := middleware.AdminRequired()
 
 	api := router.Group("/api")
 	{
@@ -25,55 +37,31 @@ func Register(db *gorm.DB, cfg config.Config) *gin.Engine {
 		{
 			user.POST("/register", h.UserRegister)
 			user.POST("/login", h.UserLogin)
-			user.POST("/logout", middleware.AuthRequired(db, cfg.TokenHeader), h.UserLogout)
-			user.GET("/get/login", middleware.AuthRequired(db, cfg.TokenHeader), h.UserGetLogin)
-			user.POST("/update/my", middleware.AuthRequired(db, cfg.TokenHeader), h.UserUpdateMy)
-			user.POST("/add", middleware.AuthRequired(db, cfg.TokenHeader), middleware.AdminRequired(), h.UserAdd)
-			user.POST("/delete", middleware.AuthRequired(db, cfg.TokenHeader), middleware.AdminRequired(), h.UserDelete)
-			user.POST("/update", middleware.AuthRequired(db, cfg.TokenHeader), middleware.AdminRequired(), h.UserUpdate)
-			user.GET("/get", middleware.AuthRequired(db, cfg.TokenHeader), middleware.AdminRequired(), h.UserGetByID)
-			user.GET("/get/vo", middleware.AuthRequired(db, cfg.TokenHeader), h.UserGetVOByID)
-			user.POST("/list/page", middleware.AuthRequired(db, cfg.TokenHeader), middleware.AdminRequired(), h.UserListPage)
-			user.POST("/list/page/vo", middleware.AuthRequired(db, cfg.TokenHeader), h.UserListPageVO)
-		}
-
-		post := api.Group("/post")
-		{
-			post.POST("/add", middleware.AuthRequired(db, cfg.TokenHeader), h.PostAdd)
-			post.POST("/delete", middleware.AuthRequired(db, cfg.TokenHeader), h.PostDelete)
-			post.POST("/update", middleware.AuthRequired(db, cfg.TokenHeader), middleware.AdminRequired(), h.PostUpdate)
-			post.POST("/edit", middleware.AuthRequired(db, cfg.TokenHeader), h.PostEdit)
-			post.GET("/get/vo", h.PostGetVO)
-			post.POST("/list/page/vo", h.PostListPageVO)
-			post.POST("/my/list/page/vo", middleware.AuthRequired(db, cfg.TokenHeader), h.PostListMyPageVO)
-			post.POST("/search/page/vo", h.PostSearchPageVO)
-		}
-
-		postThumb := api.Group("/post_thumb")
-		{
-			postThumb.POST("/", middleware.AuthRequired(db, cfg.TokenHeader), h.PostThumbToggle)
-		}
-
-		postFavour := api.Group("/post_favour")
-		{
-			postFavour.POST("/", middleware.AuthRequired(db, cfg.TokenHeader), h.PostFavourToggle)
-			postFavour.POST("/my/list/page", middleware.AuthRequired(db, cfg.TokenHeader), h.PostFavourListMy)
-			postFavour.POST("/list/page", middleware.AuthRequired(db, cfg.TokenHeader), h.PostFavourListByUser)
+			user.POST("/logout", jwtAuth, h.UserLogout)
+			user.GET("/get/login", jwtAuth, h.UserGetLogin)
+			user.POST("/update/my", jwtAuth, h.UserUpdateMy)
+			user.POST("/add", jwtAuth, adminAuth, h.UserAdd)
+			user.POST("/delete", jwtAuth, adminAuth, h.UserDelete)
+			user.POST("/update", jwtAuth, adminAuth, h.UserUpdate)
+			user.GET("/get", jwtAuth, adminAuth, h.UserGetByID)
+			user.GET("/get/vo", jwtAuth, h.UserGetVOByID)
+			user.POST("/list/page", jwtAuth, adminAuth, h.UserListPage)
+			user.POST("/list/page/vo", jwtAuth, h.UserListPageVO)
 		}
 
 		question := api.Group("/question")
 		{
-			question.POST("/add", middleware.AuthRequired(db, cfg.TokenHeader), h.QuestionAdd)
-			question.POST("/delete", middleware.AuthRequired(db, cfg.TokenHeader), h.QuestionDelete)
-			question.POST("/update", middleware.AuthRequired(db, cfg.TokenHeader), middleware.AdminRequired(), h.QuestionUpdate)
-			question.POST("/edit", middleware.AuthRequired(db, cfg.TokenHeader), h.QuestionEdit)
-			question.GET("/get", middleware.AuthRequired(db, cfg.TokenHeader), h.QuestionGet)
+			question.POST("/add", jwtAuth, h.QuestionAdd)
+			question.POST("/delete", jwtAuth, h.QuestionDelete)
+			question.POST("/update", jwtAuth, adminAuth, h.QuestionUpdate)
+			question.POST("/edit", jwtAuth, h.QuestionEdit)
+			question.GET("/get", jwtAuth, h.QuestionGet)
 			question.GET("/get/vo", h.QuestionGetVO)
 			question.POST("/list/page/vo", h.QuestionListPageVO)
-			question.POST("/my/list/page/vo", middleware.AuthRequired(db, cfg.TokenHeader), h.QuestionListMyPageVO)
-			question.POST("/list/page", middleware.AuthRequired(db, cfg.TokenHeader), middleware.AdminRequired(), h.QuestionListPage)
-			question.POST("/question_submit/do", middleware.AuthRequired(db, cfg.TokenHeader), h.QuestionSubmitDo)
-			question.POST("/question_submit/list/page", middleware.AuthRequired(db, cfg.TokenHeader), h.QuestionSubmitListPage)
+			question.POST("/my/list/page/vo", jwtAuth, h.QuestionListMyPageVO)
+			question.POST("/list/page", jwtAuth, adminAuth, h.QuestionListPage)
+			question.POST("/submit/do", jwtAuth, h.QuestionSubmitDo)
+			question.POST("/submit/list/page", jwtAuth, h.QuestionSubmitListPage)
 		}
 	}
 

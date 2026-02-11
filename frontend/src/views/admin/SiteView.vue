@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { NButton, NCard, NGrid, NGridItem, NStatistic, NTag, useMessage } from 'naive-ui'
-import { get as getHealth, postQuestionListPageVo, postUserListPage } from '@/client'
+import { get as getApi, postQuestionListPageVo, postUserListPage } from '@/client'
 
 const message = useMessage()
 const loading = ref(true)
@@ -16,7 +16,7 @@ const refresh = async () => {
 	healthStatus.value = 'checking'
 	try {
 		const [healthRes, questionRes, userRes] = await Promise.all([
-			getHealth(),
+			getApi(),
 			postQuestionListPageVo({ body: { current: 1, pageSize: 1 } }),
 			postUserListPage({ body: { current: 1, pageSize: 1 } }),
 		])

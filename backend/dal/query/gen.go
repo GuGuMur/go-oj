@@ -18,9 +18,6 @@ import (
 func Use(db *gorm.DB, opts ...gen.DOOption) *Query {
 	return &Query{
 		db:             db,
-		Post:           newPost(db, opts...),
-		PostFavour:     newPostFavour(db, opts...),
-		PostThumb:      newPostThumb(db, opts...),
 		Question:       newQuestion(db, opts...),
 		QuestionSubmit: newQuestionSubmit(db, opts...),
 		User:           newUser(db, opts...),
@@ -30,9 +27,6 @@ func Use(db *gorm.DB, opts ...gen.DOOption) *Query {
 type Query struct {
 	db *gorm.DB
 
-	Post           post
-	PostFavour     postFavour
-	PostThumb      postThumb
 	Question       question
 	QuestionSubmit questionSubmit
 	User           user
@@ -43,9 +37,6 @@ func (q *Query) Available() bool { return q.db != nil }
 func (q *Query) clone(db *gorm.DB) *Query {
 	return &Query{
 		db:             db,
-		Post:           q.Post.clone(db),
-		PostFavour:     q.PostFavour.clone(db),
-		PostThumb:      q.PostThumb.clone(db),
 		Question:       q.Question.clone(db),
 		QuestionSubmit: q.QuestionSubmit.clone(db),
 		User:           q.User.clone(db),
@@ -63,9 +54,6 @@ func (q *Query) WriteDB() *Query {
 func (q *Query) ReplaceDB(db *gorm.DB) *Query {
 	return &Query{
 		db:             db,
-		Post:           q.Post.replaceDB(db),
-		PostFavour:     q.PostFavour.replaceDB(db),
-		PostThumb:      q.PostThumb.replaceDB(db),
 		Question:       q.Question.replaceDB(db),
 		QuestionSubmit: q.QuestionSubmit.replaceDB(db),
 		User:           q.User.replaceDB(db),
@@ -73,9 +61,6 @@ func (q *Query) ReplaceDB(db *gorm.DB) *Query {
 }
 
 type queryCtx struct {
-	Post           *postDo
-	PostFavour     *postFavourDo
-	PostThumb      *postThumbDo
 	Question       *questionDo
 	QuestionSubmit *questionSubmitDo
 	User           *userDo
@@ -83,9 +68,6 @@ type queryCtx struct {
 
 func (q *Query) WithContext(ctx context.Context) *queryCtx {
 	return &queryCtx{
-		Post:           q.Post.WithContext(ctx),
-		PostFavour:     q.PostFavour.WithContext(ctx),
-		PostThumb:      q.PostThumb.WithContext(ctx),
 		Question:       q.Question.WithContext(ctx),
 		QuestionSubmit: q.QuestionSubmit.WithContext(ctx),
 		User:           q.User.WithContext(ctx),

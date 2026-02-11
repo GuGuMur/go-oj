@@ -12,17 +12,17 @@
         <n-popover v-if="isLoggedIn" trigger="hover" placement="bottom-end">
           <template #trigger>
             <n-button quaternary type="primary">
-              {{ userInfo.username }}
+              {{ userInfo.userName || userInfo.userAccount }}
             </n-button>
           </template>
           <div class="text-sm">
-            <div class="font-medium text-gray-900">{{ userInfo.username }}</div>
+            <div class="font-medium text-gray-900">{{ userInfo.userName || userInfo.userAccount }}</div>
             <div class="font-medium text-gray-900">权限：{{ showUserRole() }}</div>
             <div class="mt-3 flex flex-col gap-2">
-              <RouterLink to="/user/profile" class="text-blue-600 hover:text-blue-700">
+              <n-button quaternary type="primary" @click="() => router.push({ name: 'profile' })">
                 个人中心
-              </RouterLink>
-              <n-button quaternary type="warning" bordered @click="userInfoStore.clearUserInfo">
+              </n-button>
+              <n-button quaternary type="warning" bordered @click="handleLogout">
                 退出登录
               </n-button>
             </div>
@@ -31,7 +31,9 @@
         <n-dropdown v-else trigger="hover" placement="bottom-end" :options="authOptions" @select="handleAuthSelect">
           <n-button secondary type="primary">
             <template #icon>
-              <n-icon><LoginIcon /></n-icon>
+              <n-icon>
+                <LoginIcon />
+              </n-icon>
             </template>
             登录 / 注册
           </n-button>
@@ -60,11 +62,13 @@ import {
   InformationCircleOutline as AboutIcon,
   LogInOutline as LoginIcon,
   PersonAddOutline as RegisterIcon,
+  AddCircleOutline as AddIcon,
 } from '@vicons/ionicons5'
 import { UserAdmin as AdminIcon } from '@vicons/carbon'
 import { useUserInfoStore } from '@/stores/userInfo'
-import { ACCESS_ENUM } from '@/auth/model'
+import { ACCESS_ENUM, type AccessEnumType } from '@/auth/model'
 import { checkAuth } from '@/auth/action'
+import { postUserLogout } from '@/client'
 
 
 const route = useRoute()
@@ -86,7 +90,9 @@ function renderIcon(icon: Component) {
   return () => h(NIcon, null, { default: () => h(icon) })
 }
 
-const baseOptions: MenuOption[] = [
+type MenuOptionWithAuth = MenuOption & { requiredAuth?: AccessEnumType }
+
+const baseOptions: MenuOptionWithAuth[] = [
   {
     label: () =>
       h(
@@ -114,6 +120,21 @@ const baseOptions: MenuOption[] = [
       ),
     key: 'question-list',
     icon: renderIcon(AboutIcon),
+  },
+  {
+    label: () =>
+      h(
+        RouterLink,
+        {
+          to: {
+            name: 'question-add',
+          },
+        },
+        { default: () => '添加题目' }
+      ),
+    key: 'question-add',
+    icon: renderIcon(AddIcon),
+    requiredAuth: ACCESS_ENUM.ADMIN,
   },
   {
     label: () =>
@@ -190,6 +211,16 @@ const handleAuthSelect = async (key: string) => {
     await router.push({ name: 'login' })
   } else if (key === 'register') {
     await router.push({ name: 'register' })
+  }
+}
+
+const handleLogout = async () => {
+  try {
+    await postUserLogout()
+  } finally {
+    userInfoStore.clearUserInfo()
+    await router.push({ name: 'home' })
+
   }
 }
 </script>

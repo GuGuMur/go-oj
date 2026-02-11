@@ -2,7 +2,7 @@
 
 import type { Client, Options as Options2, TDataShape } from './client';
 import { client } from './client.gen';
-import type { GetData, GetPostGetVoData, GetPostGetVoErrors, GetPostGetVoResponses, GetQuestionGetData, GetQuestionGetErrors, GetQuestionGetResponses, GetQuestionGetVoData, GetQuestionGetVoErrors, GetQuestionGetVoResponses, GetResponses, GetUserGetByIdData, GetUserGetByIdErrors, GetUserGetByIdResponses, GetUserGetLoginData, GetUserGetLoginErrors, GetUserGetLoginResponses, GetUserGetVoByIdData, GetUserGetVoByIdErrors, GetUserGetVoByIdResponses, PostPostAddData, PostPostAddErrors, PostPostAddResponses, PostPostDeleteData, PostPostDeleteErrors, PostPostDeleteResponses, PostPostEditData, PostPostEditErrors, PostPostEditResponses, PostPostFavourListByUserData, PostPostFavourListByUserErrors, PostPostFavourListByUserResponses, PostPostFavourListMyData, PostPostFavourListMyResponses, PostPostFavourToggleData, PostPostFavourToggleErrors, PostPostFavourToggleResponses, PostPostListMyPageVoData, PostPostListMyPageVoResponses, PostPostListPageVoData, PostPostListPageVoResponses, PostPostSearchPageVoData, PostPostSearchPageVoResponses, PostPostThumbToggleData, PostPostThumbToggleErrors, PostPostThumbToggleResponses, PostPostUpdateData, PostPostUpdateErrors, PostPostUpdateResponses, PostQuestionAddData, PostQuestionAddErrors, PostQuestionAddResponses, PostQuestionDeleteData, PostQuestionDeleteErrors, PostQuestionDeleteResponses, PostQuestionEditData, PostQuestionEditErrors, PostQuestionEditResponses, PostQuestionListMyPageVoData, PostQuestionListMyPageVoResponses, PostQuestionListPageData, PostQuestionListPageResponses, PostQuestionListPageVoData, PostQuestionListPageVoResponses, PostQuestionSubmitDoData, PostQuestionSubmitDoErrors, PostQuestionSubmitDoResponses, PostQuestionSubmitListPageData, PostQuestionSubmitListPageResponses, PostQuestionUpdateData, PostQuestionUpdateErrors, PostQuestionUpdateResponses, PostUserAddData, PostUserAddErrors, PostUserAddResponses, PostUserDeleteData, PostUserDeleteErrors, PostUserDeleteResponses, PostUserListPageData, PostUserListPageResponses, PostUserListPageVoData, PostUserListPageVoResponses, PostUserLoginData, PostUserLoginErrors, PostUserLoginResponses, PostUserLogoutData, PostUserLogoutErrors, PostUserLogoutResponses, PostUserRegisterData, PostUserRegisterErrors, PostUserRegisterResponses, PostUserUpdateData, PostUserUpdateErrors, PostUserUpdateMyData, PostUserUpdateMyErrors, PostUserUpdateMyResponses, PostUserUpdateResponses } from './types.gen';
+import type { GetData, GetQuestionGetData, GetQuestionGetErrors, GetQuestionGetResponses, GetQuestionGetVoData, GetQuestionGetVoErrors, GetQuestionGetVoResponses, GetResponses, GetUserGetByIdData, GetUserGetByIdErrors, GetUserGetByIdResponses, GetUserGetLoginData, GetUserGetLoginErrors, GetUserGetLoginResponses, GetUserGetVoByIdData, GetUserGetVoByIdErrors, GetUserGetVoByIdResponses, PostQuestionAddData, PostQuestionAddErrors, PostQuestionAddResponses, PostQuestionDeleteData, PostQuestionDeleteErrors, PostQuestionDeleteResponses, PostQuestionEditData, PostQuestionEditErrors, PostQuestionEditResponses, PostQuestionListMyPageVoData, PostQuestionListMyPageVoResponses, PostQuestionListPageData, PostQuestionListPageResponses, PostQuestionListPageVoData, PostQuestionListPageVoResponses, PostQuestionSubmitDoData, PostQuestionSubmitDoErrors, PostQuestionSubmitDoResponses, PostQuestionSubmitListPageData, PostQuestionSubmitListPageResponses, PostQuestionUpdateData, PostQuestionUpdateErrors, PostQuestionUpdateResponses, PostUserAddData, PostUserAddErrors, PostUserAddResponses, PostUserDeleteData, PostUserDeleteErrors, PostUserDeleteResponses, PostUserListPageData, PostUserListPageResponses, PostUserListPageVoData, PostUserListPageVoResponses, PostUserLoginData, PostUserLoginErrors, PostUserLoginResponses, PostUserLogoutData, PostUserLogoutErrors, PostUserLogoutResponses, PostUserRegisterData, PostUserRegisterErrors, PostUserRegisterResponses, PostUserUpdateData, PostUserUpdateErrors, PostUserUpdateMyData, PostUserUpdateMyErrors, PostUserUpdateMyResponses, PostUserUpdateResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean> = Options2<TData, ThrowOnError> & {
     /**
@@ -27,182 +27,6 @@ export const get = <ThrowOnError extends boolean = false>(options?: Options<GetD
     responseType: 'json',
     url: '/',
     ...options
-});
-
-/**
- * 添加帖子
- *
- * 创建新的帖子
- */
-export const postPostAdd = <ThrowOnError extends boolean = false>(options: Options<PostPostAddData, ThrowOnError>) => (options.client ?? client).post<PostPostAddResponses, PostPostAddErrors, ThrowOnError>({
-    responseType: 'json',
-    url: '/post/add',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * 删除帖子
- *
- * 删除指定帖子
- */
-export const postPostDelete = <ThrowOnError extends boolean = false>(options: Options<PostPostDeleteData, ThrowOnError>) => (options.client ?? client).post<PostPostDeleteResponses, PostPostDeleteErrors, ThrowOnError>({
-    responseType: 'json',
-    url: '/post/delete',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * 编辑帖子
- *
- * 编辑用户创建的帖子
- */
-export const postPostEdit = <ThrowOnError extends boolean = false>(options: Options<PostPostEditData, ThrowOnError>) => (options.client ?? client).post<PostPostEditResponses, PostPostEditErrors, ThrowOnError>({
-    responseType: 'json',
-    url: '/post/edit',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * 获取用户收藏列表
- *
- * 获取指定用户收藏的帖子列表
- */
-export const postPostFavourListByUser = <ThrowOnError extends boolean = false>(options: Options<PostPostFavourListByUserData, ThrowOnError>) => (options.client ?? client).post<PostPostFavourListByUserResponses, PostPostFavourListByUserErrors, ThrowOnError>({
-    responseType: 'json',
-    url: '/post/favour/list/by/user',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * 获取我的收藏
- *
- * 获取当前用户收藏的帖子列表
- */
-export const postPostFavourListMy = <ThrowOnError extends boolean = false>(options: Options<PostPostFavourListMyData, ThrowOnError>) => (options.client ?? client).post<PostPostFavourListMyResponses, unknown, ThrowOnError>({
-    responseType: 'json',
-    url: '/post/favour/list/my',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * 切换帖子收藏
- *
- * 收藏或取消收藏帖子
- */
-export const postPostFavourToggle = <ThrowOnError extends boolean = false>(options: Options<PostPostFavourToggleData, ThrowOnError>) => (options.client ?? client).post<PostPostFavourToggleResponses, PostPostFavourToggleErrors, ThrowOnError>({
-    responseType: 'json',
-    url: '/post/favour/toggle',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * 获取帖子详情
- *
- * 获取帖子信息（公开展示）
- */
-export const getPostGetVo = <ThrowOnError extends boolean = false>(options: Options<GetPostGetVoData, ThrowOnError>) => (options.client ?? client).get<GetPostGetVoResponses, GetPostGetVoErrors, ThrowOnError>({
-    responseType: 'json',
-    url: '/post/get/vo',
-    ...options
-});
-
-/**
- * 获取我的帖子列表
- *
- * 分页获取当前用户创建的帖子列表
- */
-export const postPostListMyPageVo = <ThrowOnError extends boolean = false>(options: Options<PostPostListMyPageVoData, ThrowOnError>) => (options.client ?? client).post<PostPostListMyPageVoResponses, unknown, ThrowOnError>({
-    responseType: 'json',
-    url: '/post/list/my/page/vo',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * 获取帖子列表
- *
- * 分页获取帖子列表（支持搜索和过滤）
- */
-export const postPostListPageVo = <ThrowOnError extends boolean = false>(options: Options<PostPostListPageVoData, ThrowOnError>) => (options.client ?? client).post<PostPostListPageVoResponses, unknown, ThrowOnError>({
-    responseType: 'json',
-    url: '/post/list/page/vo',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * 搜索帖子
- *
- * 搜索帖子内容
- */
-export const postPostSearchPageVo = <ThrowOnError extends boolean = false>(options: Options<PostPostSearchPageVoData, ThrowOnError>) => (options.client ?? client).post<PostPostSearchPageVoResponses, unknown, ThrowOnError>({
-    responseType: 'json',
-    url: '/post/search/page/vo',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * 切换帖子点赞
- *
- * 点赞或取消点赞帖子
- */
-export const postPostThumbToggle = <ThrowOnError extends boolean = false>(options: Options<PostPostThumbToggleData, ThrowOnError>) => (options.client ?? client).post<PostPostThumbToggleResponses, PostPostThumbToggleErrors, ThrowOnError>({
-    responseType: 'json',
-    url: '/post/thumb/toggle',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * 更新帖子
- *
- * 更新帖子信息
- */
-export const postPostUpdate = <ThrowOnError extends boolean = false>(options: Options<PostPostUpdateData, ThrowOnError>) => (options.client ?? client).post<PostPostUpdateResponses, PostPostUpdateErrors, ThrowOnError>({
-    responseType: 'json',
-    url: '/post/update',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
 });
 
 /**
@@ -473,7 +297,7 @@ export const postUserLogin = <ThrowOnError extends boolean = false>(options: Opt
 /**
  * 用户登出
  *
- * 清除用户token
+ * 用户登出（JWT无需服务器端清除）
  */
 export const postUserLogout = <ThrowOnError extends boolean = false>(options?: Options<PostUserLogoutData, ThrowOnError>) => (options?.client ?? client).post<PostUserLogoutResponses, PostUserLogoutErrors, ThrowOnError>({
     responseType: 'json',

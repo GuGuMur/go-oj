@@ -24,7 +24,7 @@ func NewHandler(db *gorm.DB, cfg config.Config) *Handler {
 // @Accept       json
 // @Produce      json
 // @Success      200  {object}  handlers.StringResponse
-// @Router       /api [get]
+// @Router       / [get]
 func (h *Handler) HelloWorld(c *gin.Context) {
 	status, payload := utils.Success("Run successfully!")
 	c.JSON(status, payload)

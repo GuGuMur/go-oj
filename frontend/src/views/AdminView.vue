@@ -24,7 +24,7 @@ const handleTabChange = (value: string) => {
       <div class="mt-2 text-sm text-gray-600">管理系统配置、用户与运行状态。</div>
     </n-card>
 
-    <n-card bordered>
+    <n-card >
       <n-tabs type="line" :value="currentTab" @update:value="handleTabChange">
         <n-tab-pane name="site">
           <template #tab>

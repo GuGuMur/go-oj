@@ -2,13 +2,13 @@ package handlers
 
 import (
 	"strings"
+	"time"
 
 	"backend/internal/middleware"
 	"backend/internal/models"
 	"backend/internal/utils"
 
 	"github.com/gin-gonic/gin"
-	"github.com/google/uuid"
 )
 
 type userRegisterRequest struct {
@@ -20,6 +20,7 @@ type userRegisterRequest struct {
 type userLoginRequest struct {
 	UserAccount  string `json:"userAccount"`
 	UserPassword string `json:"userPassword"`
+	Remember     bool   `json:"remember"`
 }
 
 type userAddRequest struct {
@@ -149,12 +150,22 @@ func (h *Handler) UserLogin(c *gin.Context) {
 		c.JSON(status, payload)
 		return
 	}
-	token := uuid.NewString()
-	if err := h.db.Model(&user).Update("token", token).Error; err != nil {
+
+	// 生成JWT token
+	var expireDuration time.Duration
+	if req.Remember {
+		expireDuration = 7 * 24 * time.Hour
+	} else {
+		expireDuration = 24 * time.Hour
+	}
+
+	token, err := middleware.GenerateToken(user, h.cfg.JWTSecret, expireDuration)
+	if err != nil {
 		status, payload := utils.Error("系统错误", utils.CodeSystemError)
 		c.JSON(status, payload)
 		return
 	}
+
 	payload := loginUserVO{
 		ID:          user.ID,
 		UserAccount: user.UserAccount,
@@ -170,7 +181,7 @@ func (h *Handler) UserLogin(c *gin.Context) {
 
 // UserLogout 用户登出
 // @Summary      用户登出
-// @Description  清除用户token
+// @Description  用户登出（JWT无需服务器端清除）
 // @Tags         user
 // @Accept       json
 // @Produce      json
@@ -184,11 +195,7 @@ func (h *Handler) UserLogout(c *gin.Context) {
 		c.JSON(status, payload)
 		return
 	}
-	if err := h.db.Model(&models.User{}).Where("id = ?", user.ID).Update("token", "").Error; err != nil {
-		status, payload := utils.Error("系统错误", utils.CodeSystemError)
-		c.JSON(status, payload)
-		return
-	}
+	// JWT登出只需前端删除token即可，服务器无需处理
 	status, payload := utils.Success(true)
 	c.JSON(status, payload)
 }
@@ -211,7 +218,6 @@ func (h *Handler) UserGetLogin(c *gin.Context) {
 		UserAvatar:  user.UserAvatar,
 		UserProfile: user.UserProfile,
 		UserRole:    user.UserRole,
-		Token:       user.Token,
 	}
 	status, resp := utils.Success(payload)
 	c.JSON(status, resp)

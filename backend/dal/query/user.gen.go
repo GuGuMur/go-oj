@@ -29,12 +29,12 @@ func newUser(db *gorm.DB, opts ...gen.DOOption) user {
 	_user.ALL = field.NewAsterisk(tableName)
 	_user.ID = field.NewUint(tableName, "id")
 	_user.UserAccount = field.NewString(tableName, "user_account")
+	_user.UserEmail = field.NewString(tableName, "user_email")
 	_user.UserPassword = field.NewString(tableName, "user_password")
 	_user.UserName = field.NewString(tableName, "user_name")
 	_user.UserAvatar = field.NewString(tableName, "user_avatar")
 	_user.UserProfile = field.NewString(tableName, "user_profile")
 	_user.UserRole = field.NewString(tableName, "user_role")
-	_user.Token = field.NewString(tableName, "token")
 	_user.CreatedAt = field.NewTime(tableName, "created_at")
 	_user.UpdatedAt = field.NewTime(tableName, "updated_at")
 	_user.DeletedAt = field.NewField(tableName, "deleted_at")
@@ -50,12 +50,12 @@ type user struct {
 	ALL          field.Asterisk
 	ID           field.Uint
 	UserAccount  field.String
+	UserEmail    field.String
 	UserPassword field.String
 	UserName     field.String
 	UserAvatar   field.String
 	UserProfile  field.String
 	UserRole     field.String
-	Token        field.String
 	CreatedAt    field.Time
 	UpdatedAt    field.Time
 	DeletedAt    field.Field
@@ -77,12 +77,12 @@ func (u *user) updateTableName(table string) *user {
 	u.ALL = field.NewAsterisk(table)
 	u.ID = field.NewUint(table, "id")
 	u.UserAccount = field.NewString(table, "user_account")
+	u.UserEmail = field.NewString(table, "user_email")
 	u.UserPassword = field.NewString(table, "user_password")
 	u.UserName = field.NewString(table, "user_name")
 	u.UserAvatar = field.NewString(table, "user_avatar")
 	u.UserProfile = field.NewString(table, "user_profile")
 	u.UserRole = field.NewString(table, "user_role")
-	u.Token = field.NewString(table, "token")
 	u.CreatedAt = field.NewTime(table, "created_at")
 	u.UpdatedAt = field.NewTime(table, "updated_at")
 	u.DeletedAt = field.NewField(table, "deleted_at")
@@ -113,12 +113,12 @@ func (u *user) fillFieldMap() {
 	u.fieldMap = make(map[string]field.Expr, 11)
 	u.fieldMap["id"] = u.ID
 	u.fieldMap["user_account"] = u.UserAccount
+	u.fieldMap["user_email"] = u.UserEmail
 	u.fieldMap["user_password"] = u.UserPassword
 	u.fieldMap["user_name"] = u.UserName
 	u.fieldMap["user_avatar"] = u.UserAvatar
 	u.fieldMap["user_profile"] = u.UserProfile
 	u.fieldMap["user_role"] = u.UserRole
-	u.fieldMap["token"] = u.Token
 	u.fieldMap["created_at"] = u.CreatedAt
 	u.fieldMap["updated_at"] = u.UpdatedAt
 	u.fieldMap["deleted_at"] = u.DeletedAt
