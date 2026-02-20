@@ -2,7 +2,7 @@
   <n-layout-header bordered>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center h-12">
-        <RouterLink to="/" class="flex items-center gap-3 mr-8">
+        <RouterLink to="/" class="flex items-center gap-3 mr-8 no-underline text-gray-900">
           <img src="@/assets/logo.svg" alt="Logo" class="h-8 w-8" />
           <span class="text-xl font-semibold ">GO-OJ</span>
         </RouterLink>

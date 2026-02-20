@@ -3,8 +3,8 @@ package db
 import (
 	"path/filepath"
 
-	"backend/internal/models"
-	"backend/internal/utils"
+	"backend/server/models"
+	"backend/server/utils"
 
 	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"

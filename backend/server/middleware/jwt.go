@@ -1,9 +1,9 @@
 package middleware
 
 import (
-	"backend/internal/config"
-	"backend/internal/models"
-	"backend/internal/utils"
+	"backend/server/config"
+	"backend/server/models"
+	"backend/server/utils"
 	"time"
 
 	"github.com/gin-gonic/gin"

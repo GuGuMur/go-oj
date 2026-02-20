@@ -1,11 +1,13 @@
 package handlers
 
 import (
+	"fmt"
 	"time"
 
-	"backend/internal/middleware"
-	"backend/internal/models"
-	"backend/internal/utils"
+	"backend/server/middleware"
+	"backend/server/models"
+	"backend/server/sandbox"
+	"backend/server/utils"
 
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
@@ -30,6 +32,12 @@ type questionSubmitVO struct {
 	QuestionID uint      `json:"questionId"`
 	UserID     uint      `json:"userId"`
 	CreateTime time.Time `json:"createTime"`
+}
+
+type SupportedLanguageResponse struct {
+	Code    int               `json:"code"`
+	Data    map[string]string `json:"data"`
+	Message string            `json:"message"`
 }
 
 // QuestionSubmitDo 提交题目代码
@@ -62,7 +70,7 @@ func (h *Handler) QuestionSubmitDo(c *gin.Context) {
 		UserID:     user.ID,
 		Language:   req.Language,
 		Code:       req.Code,
-		Status:     0,
+		Status:     0, // Waiting
 		JudgeInfo:  "{}",
 	}
 	if err := h.db.Create(&submit).Error; err != nil {
@@ -71,6 +79,24 @@ func (h *Handler) QuestionSubmitDo(c *gin.Context) {
 		return
 	}
 	_ = h.db.Model(&question).Update("submit_num", gorm.Expr("submit_num + 1"))
+
+	// 将提交加入判题队列
+	job := &sandbox.SubmissionJob{
+		ID:         submit.ID,
+		QuestionID: req.QuestionID,
+		UserID:     user.ID,
+		Code:       req.Code,
+		Language:   req.Language,
+		JudgeCase:  question.JudgeCase,
+		CreatedAt:  time.Now(),
+	}
+
+	queue := sandbox.GetQueue()
+	if err := queue.Push(job); err != nil {
+		// 队列满或其他错误，记录日志但不返回错误给用户
+		fmt.Println("Failed to push job to queue:", err)
+	}
+
 	status, payload := utils.Success(submit.ID)
 	c.JSON(status, payload)
 }
@@ -117,5 +143,64 @@ func (h *Handler) QuestionSubmitListPage(c *gin.Context) {
 		PageSize: size,
 	}
 	status, payload := utils.Success(result)
+	c.JSON(status, payload)
+}
+
+// QuestionSubmitGet 获取单个提交的详细信息
+// @Summary      获取提交详情
+// @Description  获取单个提交的详细判题信息
+// @Tags         questionSubmit
+// @Accept       json
+// @Produce      json
+// @Param        id   query    uint  true  "提交ID"
+// @Success      200  {object}  questionSubmitVO
+// @Failure      404  {object}  utils.Response
+// @Router       /question/submit/get [get]
+func (h *Handler) QuestionSubmitGet(c *gin.Context) {
+	submitID := c.Query("id")
+	if submitID == "" {
+		status, payload := utils.Error("参数错误", utils.CodeParamsError)
+		c.JSON(status, payload)
+		return
+	}
+
+	var submit models.QuestionSubmit
+	if err := h.db.First(&submit, submitID).Error; err != nil {
+		status, payload := utils.Error("提交不存在", utils.CodeNotFound)
+		c.JSON(status, payload)
+		return
+	}
+
+	vo := questionSubmitVO{
+		ID:         submit.ID,
+		Language:   submit.Language,
+		Status:     submit.Status,
+		QuestionID: submit.QuestionID,
+		UserID:     submit.UserID,
+		CreateTime: submit.CreatedAt,
+	}
+
+	status, payload := utils.Success(vo)
+	c.JSON(status, payload)
+}
+
+// SupportedLanguages 获取支持的编程语言列表
+// @Summary      获取支持的编程语言
+// @Description  获取支持的编程语言列表
+// @Tags         questionSubmit
+// @Accept       json
+// @Produce      json
+// @Success      200  {object}  handlers.SupportedLanguageResponse
+// @Router       /question/submit/supported-languages [get]
+func (h *Handler) SupportedLanguages(c *gin.Context) {
+	languages := map[string]string{
+		"c":          "C",
+		"cpp":        "C++",
+		"go":         "Go",
+		"python":     "Python",
+		"java":       "Java",
+		"javascript": "JavaScript",
+	}
+	status, payload := utils.Success(languages)
 	c.JSON(status, payload)
 }

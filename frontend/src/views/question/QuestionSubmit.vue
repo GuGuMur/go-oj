@@ -13,7 +13,7 @@ import {
 	useMessage,
 } from 'naive-ui'
 import CodeEditor from 'monaco-editor-vue3'
-import { getQuestionGetVo, postQuestionSubmitDo, type HandlersQuestionVo } from '@/client'
+import { getQuestionGetVo, postQuestionSubmitDo, getQuestionSubmitSupportedLanguages, type HandlersQuestionVo } from '@/client'
 import { useLocalStorage, useWindowSize } from '@vueuse/core'
 
 const route = useRoute()
@@ -26,13 +26,26 @@ const submitting = ref(false)
 const question = ref<HandlersQuestionVo | null>(null)
 
 const language = ref('go')
-const languageOptions = [
-	{ label: 'Go', value: 'go' },
-	{ label: 'Java', value: 'java' },
-	{ label: 'C++', value: 'cpp' },
-	{ label: 'JavaScript', value: 'javascript' },
-	{ label: 'Python', value: 'python' },
-]
+const languageOptions = ref<{ label: string; value: string }[]>([])
+
+const fetchLanguages = async () => {
+	try {
+		const res = await getQuestionSubmitSupportedLanguages()
+		if (res.data?.code !== 0) {
+			message.warning(res.data?.message || '获取支持的语言失败')
+			return
+		}
+		const data = res.data?.data
+		if (data) {
+			languageOptions.value = Object.entries(data).map(([value, label]) => ({ label, value }))
+			if (languageOptions.value.length > 0 && !languageOptions.value.some(o => o.value === language.value)) {
+				language.value = languageOptions.value[0]?.value || 'go'
+			}
+		}
+	} catch {
+		message.error('获取支持语言列表失败')
+	}
+}
 
 const drafts = useLocalStorage<Record<string, string>>('oj-question-code-drafts', {})
 const draftKey = computed(() => `question-${questionId.value}-lang-${language.value}`)
@@ -101,7 +114,10 @@ const handleSubmit = async () => {
 	}
 }
 
-onMounted(fetchDetail)
+onMounted(() => {
+	fetchLanguages()
+	fetchDetail()
+})
 </script>
 
 <template>
@@ -136,7 +152,7 @@ onMounted(fetchDetail)
 			</div>
 
 			<n-alert class="mt-4" type="info" :show-icon="true">
-				草稿已自动保存在浏览器本地，切换语言也不会丢失。
+				草稿已自动保存在浏览器本地。
 			</n-alert>
 
 			<div class="mt-4 flex gap-3">

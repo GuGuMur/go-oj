@@ -1,9 +1,9 @@
 package routes
 
 import (
-	"backend/internal/config"
-	"backend/internal/handlers"
-	"backend/internal/middleware"
+	"backend/server/config"
+	"backend/server/handlers"
+	"backend/server/middleware"
 
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
@@ -62,6 +62,8 @@ func Register(db *gorm.DB, cfg config.Config) *gin.Engine {
 			question.POST("/list/page", jwtAuth, adminAuth, h.QuestionListPage)
 			question.POST("/submit/do", jwtAuth, h.QuestionSubmitDo)
 			question.POST("/submit/list/page", jwtAuth, h.QuestionSubmitListPage)
+			question.GET("/submit/get", jwtAuth, h.QuestionSubmitGet)
+			question.GET("/submit/supported-languages", h.SupportedLanguages)
 		}
 	}
 

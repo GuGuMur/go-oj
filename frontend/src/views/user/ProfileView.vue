@@ -70,7 +70,7 @@ onMounted(fetchProfile)
 	<div class="flex flex-col gap-6">
 		<n-card bordered>
 			<div class="text-xl font-semibold text-gray-900">个人中心</div>
-			<div class="mt-2 text-sm text-gray-600">管理你的个人信息与显示资料。</div>
+			<div class="mt-2 text-sm text-gray-600">管理个人信息与显示资料。</div>
 		</n-card>
 
 		<n-card bordered :loading="loading">

@@ -5,9 +5,9 @@ import (
 	"strings"
 	"time"
 
-	"backend/internal/middleware"
-	"backend/internal/models"
-	"backend/internal/utils"
+	"backend/server/middleware"
+	"backend/server/models"
+	"backend/server/utils"
 
 	"github.com/gin-gonic/gin"
 )

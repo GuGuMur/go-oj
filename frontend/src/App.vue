@@ -13,4 +13,3 @@ const route = useRoute()
   </n-config-provider>
 </template>
 
-<style scoped></style>

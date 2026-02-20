@@ -1,8 +1,8 @@
 package middleware
 
 import (
-	"backend/internal/models"
-	"backend/internal/utils"
+	"backend/server/models"
+	"backend/server/utils"
 
 	"github.com/gin-gonic/gin"
 )

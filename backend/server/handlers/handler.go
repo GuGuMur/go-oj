@@ -1,8 +1,8 @@
 package handlers
 
 import (
-	"backend/internal/config"
-	"backend/internal/utils"
+	"backend/server/config"
+	"backend/server/utils"
 
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"

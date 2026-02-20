@@ -16,7 +16,7 @@ import (
 
 	"gorm.io/plugin/dbresolver"
 
-	"backend/internal/models"
+	"backend/server/models"
 )
 
 func newQuestionSubmit(db *gorm.DB, opts ...gen.DOOption) questionSubmit {

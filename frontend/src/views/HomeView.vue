@@ -49,7 +49,6 @@ onMounted(fetchList)
       <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
           <div class="text-3xl font-bold text-gray-900">Go OJ</div>
-          <div class="mt-2 text-gray-600">快速进入题库，选择语言，开始你的练习。</div>
         </div>
         <n-button type="primary" size="large" @click="goToList">进入题库</n-button>
       </div>
@@ -68,7 +67,7 @@ onMounted(fetchList)
         </n-grid-item>
 
         <n-grid-item v-else v-for="item in questions" :key="item.id">
-          <n-card bordered hoverable @click="goToDetail(item.id)">
+          <n-card bordered hoverable @click="goToDetail(item.id)" class="cursor-pointer">
             <n-thing :title="item.title || '未命名题目'" content-style="margin-top: 8px">
               <div class="line-clamp-2 text-sm text-gray-600">{{ item.content || '暂无描述' }}</div>
               <div class="mt-3 flex flex-wrap gap-2">

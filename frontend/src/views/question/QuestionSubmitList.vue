@@ -31,6 +31,8 @@ const statusMap: Record<number, { label: string; type: 'default' | 'success' | '
 	1: { label: '判题中', type: 'warning' },
 	2: { label: '通过', type: 'success' },
 	3: { label: '失败', type: 'error' },
+  4: { label: '编译错误', type: 'error' },
+  5: { label: '运行时错误', type: 'error' }
 }
 
 const fetchList = async () => {

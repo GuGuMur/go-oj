@@ -77,6 +77,17 @@ definitions:
       message:
         type: string
     type: object
+  handlers.SupportedLanguageResponse:
+    properties:
+      code:
+        type: integer
+      data:
+        additionalProperties:
+          type: string
+        type: object
+      message:
+        type: string
+    type: object
   handlers.UserIDResponse:
     properties:
       code:
@@ -503,15 +514,8 @@ definitions:
     type: object
 host: http://127.0.0.1:8101
 info:
-  contact:
-    email: support@swagger.io
-    name: API Support
-    url: http://www.swagger.io/support
+  contact: {}
   description: Go OJ 后端 API
-  license:
-    name: Apache 2.0
-    url: http://www.apache.org/licenses/LICENSE-2.0.html
-  termsOfService: http://swagger.io/terms/
   title: Go OJ API
   version: "1.0"
 paths:
@@ -766,6 +770,31 @@ paths:
       summary: 提交题目
       tags:
       - questionSubmit
+  /question/submit/get:
+    get:
+      consumes:
+      - application/json
+      description: 获取单个提交的详细判题信息
+      parameters:
+      - description: 提交ID
+        in: query
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.questionSubmitVO'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.Response'
+      summary: 获取提交详情
+      tags:
+      - questionSubmit
   /question/submit/list/page:
     post:
       consumes:
@@ -786,6 +815,21 @@ paths:
           schema:
             $ref: '#/definitions/handlers.QuestionSubmitVOListPageResponse'
       summary: 获取提交记录列表
+      tags:
+      - questionSubmit
+  /question/submit/supported-languages:
+    get:
+      consumes:
+      - application/json
+      description: 获取支持的编程语言列表
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.SupportedLanguageResponse'
+      summary: 获取支持的编程语言
       tags:
       - questionSubmit
   /question/update:

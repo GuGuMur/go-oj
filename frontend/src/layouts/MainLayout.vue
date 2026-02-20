@@ -9,7 +9,7 @@
     </n-layout-content>
 
     <n-layout-footer bordered >
-      <div class="max-w-7xl mx-auto px-4 py-4 text-center text-sm ">
+      <div class="max-w-7xl mx-auto px-4 py-4 text-center text-sm">
           <a
             href="https://github.com/GuGuMur/go-oj"
             target="_blank"

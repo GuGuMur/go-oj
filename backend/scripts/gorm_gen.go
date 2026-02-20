@@ -5,13 +5,13 @@ import (
 	"os"
 	"path/filepath"
 
-	"backend/internal/config"
-	"backend/internal/db"
-	"backend/internal/models"
+	"backend/server/config"
+	"backend/server/db"
+	"backend/server/models"
 
 	"go.uber.org/mock/mockgen/model"
 	"gorm.io/gen"
-	// "backend/internal/routes"
+	// "backend/server/routes"
 )
 
 func main() {

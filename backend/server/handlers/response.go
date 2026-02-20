@@ -1,8 +1,8 @@
 package handlers
 
 import (
-	"backend/internal/models"
-	"backend/internal/utils"
+	"backend/server/models"
+	"backend/server/utils"
 )
 
 // ========== User Responses ==========
@@ -87,6 +87,12 @@ type QuestionSubmitVOListPageResponse struct {
 	Code    int                                `json:"code"`
 	Data    utils.PageResult[questionSubmitVO] `json:"data"`
 	Message string                             `json:"message"`
+}
+
+type SupportedLanguage struct {
+	Code    int      `json:"code"`
+	Data    []string `json:"data"`
+	Message string   `json:"message"`
 }
 
 // ========== Helper Types (for request/response documentation) ==========

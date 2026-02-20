@@ -56,6 +56,14 @@ export type HandlersStringResponse = {
     message?: string;
 };
 
+export type HandlersSupportedLanguageResponse = {
+    code?: number;
+    data?: {
+        [key: string]: string;
+    };
+    message?: string;
+};
+
 export type HandlersUserIdResponse = {
     code?: number;
     data?: number;
@@ -564,6 +572,36 @@ export type PostQuestionSubmitDoResponses = {
 
 export type PostQuestionSubmitDoResponse = PostQuestionSubmitDoResponses[keyof PostQuestionSubmitDoResponses];
 
+export type GetQuestionSubmitGetData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * 提交ID
+         */
+        id: number;
+    };
+    url: '/question/submit/get';
+};
+
+export type GetQuestionSubmitGetErrors = {
+    /**
+     * Not Found
+     */
+    404: UtilsResponse;
+};
+
+export type GetQuestionSubmitGetError = GetQuestionSubmitGetErrors[keyof GetQuestionSubmitGetErrors];
+
+export type GetQuestionSubmitGetResponses = {
+    /**
+     * OK
+     */
+    200: HandlersQuestionSubmitVo;
+};
+
+export type GetQuestionSubmitGetResponse = GetQuestionSubmitGetResponses[keyof GetQuestionSubmitGetResponses];
+
 export type PostQuestionSubmitListPageData = {
     /**
      * 查询条件
@@ -582,6 +620,22 @@ export type PostQuestionSubmitListPageResponses = {
 };
 
 export type PostQuestionSubmitListPageResponse = PostQuestionSubmitListPageResponses[keyof PostQuestionSubmitListPageResponses];
+
+export type GetQuestionSubmitSupportedLanguagesData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/question/submit/supported-languages';
+};
+
+export type GetQuestionSubmitSupportedLanguagesResponses = {
+    /**
+     * OK
+     */
+    200: HandlersSupportedLanguageResponse;
+};
+
+export type GetQuestionSubmitSupportedLanguagesResponse = GetQuestionSubmitSupportedLanguagesResponses[keyof GetQuestionSubmitSupportedLanguagesResponses];
 
 export type PostQuestionUpdateData = {
     /**

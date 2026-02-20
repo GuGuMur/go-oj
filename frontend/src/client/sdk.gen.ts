@@ -2,7 +2,7 @@
 
 import type { Client, Options as Options2, TDataShape } from './client';
 import { client } from './client.gen';
-import type { GetData, GetQuestionGetData, GetQuestionGetErrors, GetQuestionGetResponses, GetQuestionGetVoData, GetQuestionGetVoErrors, GetQuestionGetVoResponses, GetResponses, GetUserGetByIdData, GetUserGetByIdErrors, GetUserGetByIdResponses, GetUserGetLoginData, GetUserGetLoginErrors, GetUserGetLoginResponses, GetUserGetVoByIdData, GetUserGetVoByIdErrors, GetUserGetVoByIdResponses, PostQuestionAddData, PostQuestionAddErrors, PostQuestionAddResponses, PostQuestionDeleteData, PostQuestionDeleteErrors, PostQuestionDeleteResponses, PostQuestionEditData, PostQuestionEditErrors, PostQuestionEditResponses, PostQuestionListMyPageVoData, PostQuestionListMyPageVoResponses, PostQuestionListPageData, PostQuestionListPageResponses, PostQuestionListPageVoData, PostQuestionListPageVoResponses, PostQuestionSubmitDoData, PostQuestionSubmitDoErrors, PostQuestionSubmitDoResponses, PostQuestionSubmitListPageData, PostQuestionSubmitListPageResponses, PostQuestionUpdateData, PostQuestionUpdateErrors, PostQuestionUpdateResponses, PostUserAddData, PostUserAddErrors, PostUserAddResponses, PostUserDeleteData, PostUserDeleteErrors, PostUserDeleteResponses, PostUserListPageData, PostUserListPageResponses, PostUserListPageVoData, PostUserListPageVoResponses, PostUserLoginData, PostUserLoginErrors, PostUserLoginResponses, PostUserLogoutData, PostUserLogoutErrors, PostUserLogoutResponses, PostUserRegisterData, PostUserRegisterErrors, PostUserRegisterResponses, PostUserUpdateData, PostUserUpdateErrors, PostUserUpdateMyData, PostUserUpdateMyErrors, PostUserUpdateMyResponses, PostUserUpdateResponses } from './types.gen';
+import type { GetData, GetQuestionGetData, GetQuestionGetErrors, GetQuestionGetResponses, GetQuestionGetVoData, GetQuestionGetVoErrors, GetQuestionGetVoResponses, GetQuestionSubmitGetData, GetQuestionSubmitGetErrors, GetQuestionSubmitGetResponses, GetQuestionSubmitSupportedLanguagesData, GetQuestionSubmitSupportedLanguagesResponses, GetResponses, GetUserGetByIdData, GetUserGetByIdErrors, GetUserGetByIdResponses, GetUserGetLoginData, GetUserGetLoginErrors, GetUserGetLoginResponses, GetUserGetVoByIdData, GetUserGetVoByIdErrors, GetUserGetVoByIdResponses, PostQuestionAddData, PostQuestionAddErrors, PostQuestionAddResponses, PostQuestionDeleteData, PostQuestionDeleteErrors, PostQuestionDeleteResponses, PostQuestionEditData, PostQuestionEditErrors, PostQuestionEditResponses, PostQuestionListMyPageVoData, PostQuestionListMyPageVoResponses, PostQuestionListPageData, PostQuestionListPageResponses, PostQuestionListPageVoData, PostQuestionListPageVoResponses, PostQuestionSubmitDoData, PostQuestionSubmitDoErrors, PostQuestionSubmitDoResponses, PostQuestionSubmitListPageData, PostQuestionSubmitListPageResponses, PostQuestionUpdateData, PostQuestionUpdateErrors, PostQuestionUpdateResponses, PostUserAddData, PostUserAddErrors, PostUserAddResponses, PostUserDeleteData, PostUserDeleteErrors, PostUserDeleteResponses, PostUserListPageData, PostUserListPageResponses, PostUserListPageVoData, PostUserListPageVoResponses, PostUserLoginData, PostUserLoginErrors, PostUserLoginResponses, PostUserLogoutData, PostUserLogoutErrors, PostUserLogoutResponses, PostUserRegisterData, PostUserRegisterErrors, PostUserRegisterResponses, PostUserUpdateData, PostUserUpdateErrors, PostUserUpdateMyData, PostUserUpdateMyErrors, PostUserUpdateMyResponses, PostUserUpdateResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean> = Options2<TData, ThrowOnError> & {
     /**
@@ -157,6 +157,17 @@ export const postQuestionSubmitDo = <ThrowOnError extends boolean = false>(optio
 });
 
 /**
+ * 获取提交详情
+ *
+ * 获取单个提交的详细判题信息
+ */
+export const getQuestionSubmitGet = <ThrowOnError extends boolean = false>(options: Options<GetQuestionSubmitGetData, ThrowOnError>) => (options.client ?? client).get<GetQuestionSubmitGetResponses, GetQuestionSubmitGetErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/question/submit/get',
+    ...options
+});
+
+/**
  * 获取提交记录列表
  *
  * 分页获取题目提交记录
@@ -169,6 +180,17 @@ export const postQuestionSubmitListPage = <ThrowOnError extends boolean = false>
         'Content-Type': 'application/json',
         ...options.headers
     }
+});
+
+/**
+ * 获取支持的编程语言
+ *
+ * 获取支持的编程语言列表
+ */
+export const getQuestionSubmitSupportedLanguages = <ThrowOnError extends boolean = false>(options?: Options<GetQuestionSubmitSupportedLanguagesData, ThrowOnError>) => (options?.client ?? client).get<GetQuestionSubmitSupportedLanguagesResponses, unknown, ThrowOnError>({
+    responseType: 'json',
+    url: '/question/submit/supported-languages',
+    ...options
 });
 
 /**
